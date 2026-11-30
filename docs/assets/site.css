@@ -61,7 +61,6 @@ a:hover { color: #e1ebff; }
 }
 
 .header-github { white-space: nowrap; font: 500 .9rem var(--mono); }
-.header-github span, .footer-content a span { margin-left: .2rem; }
 
 .hero {
   position: relative;
@@ -216,7 +215,6 @@ a:hover { color: #e1ebff; }
 .project-tags { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0 0 1rem; gap: .4rem; }
 .project-tags li { padding: .13rem .45rem; border: 1px solid var(--line); border-radius: .26rem; color: var(--muted); font-size: .84rem; }
 .source-links { display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; font-size: .9rem; }
-.source-links a span { margin-left: .1rem; }
 .no-results { margin: 1.25rem 0; color: var(--muted); }
 
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
@@ -248,7 +246,6 @@ a:hover { color: #e1ebff; }
   .wordmark span:last-child { display: none; }
   .header-content nav { gap: clamp(.38rem, 2vw, 1rem); }
   .header-content nav a, .header-github { font-size: .82rem; }
-  .header-github span { display: none; }
   .hero { display: block; min-height: auto; }
   .hero-content { position: relative; padding-block: 2.8rem 0; }
   .hero h1 { font-size: clamp(4.25rem, 16vw, 6rem); }

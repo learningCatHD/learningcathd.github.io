@@ -50,9 +50,4 @@ filterForm.addEventListener("click", (event) => {
 });
 search.addEventListener("input", renderResults);
 window.addEventListener("hashchange", revealLinkedProject);
-document.addEventListener("click", (event) => {
-  const link = event.target.closest("a[href^='#project-']");
-  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (link.hash === location.hash) revealLinkedProject();
-});
 revealLinkedProject();
