@@ -217,28 +217,144 @@ section{padding:120px 0 0}
 .reject td:last-child{color:var(--ink-2);text-align:right}
 .reject .x{color:var(--accent)}
 
-/* ---------- cases ---------- */
-.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--ink)}
-.case{padding:34px 34px 36px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column}
-.case:nth-child(2n){padding:34px 0 36px 34px;border-left:1px solid var(--rule)}
-.case .top{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.case .sec{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.case .st{font-size:12px;color:var(--muted);border:1px solid var(--rule);padding:2px 10px;border-radius:999px;white-space:nowrap}
-.case h3{font-family:var(--serif);font-size:24px;font-weight:700;margin:14px 0 10px;line-height:1.35}
-.case > p{font-size:15px;color:var(--ink-2)}
-.case .kv{display:flex;gap:28px;margin:22px 0 4px;flex-wrap:wrap}
-.case .kv div b{display:block;font-size:26px;font-weight:600;line-height:1.1}
-.case .kv div span{font-size:12px;color:var(--muted)}
-.case details{margin-top:18px;border-top:1px solid var(--rule-2);padding-top:14px}
-.case summary{cursor:pointer;list-style:none;font-size:13.5px;color:var(--ink);display:flex;align-items:center;gap:8px;user-select:none}
-.case summary::-webkit-details-marker{display:none}
-.case summary::before{content:"+";font-family:var(--mono);width:18px;height:18px;border:1px solid var(--rule);display:grid;place-items:center;font-size:12px;transition:.2s}
-.case details[open] summary::before{content:"−";background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.case details ul{list-style:none;margin-top:14px;display:grid;gap:10px;font-size:14px;color:var(--ink-2)}
-.case details li{padding-left:16px;position:relative}
-.case details li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:1px;background:var(--accent)}
-.case details li b{color:var(--ink);font-weight:600}
-@media (max-width:900px){.cases{grid-template-columns:1fr}.case,.case:nth-child(2n){padding:30px 0;border-left:0}}
+/* ---------- ToB ---------- */
+.method{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:64px}
+.method div{padding:22px 18px 22px 0;border-right:1px solid var(--rule-2);position:relative}
+.method div+div{padding-left:18px}
+.method div:last-child{border-right:0}
+.method b{display:block;font-family:var(--serif);font-size:18px;font-weight:700;margin:8px 0 6px}
+.method span{font-size:13px;color:var(--ink-2);line-height:1.6;display:block}
+.method i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--accent)}
+@media (max-width:900px){.method{grid-template-columns:1fr 1fr}.method div{border-right:0!important;padding:18px 0!important;border-bottom:1px solid var(--rule-2)}.method div:nth-child(2n){padding-left:18px!important;border-left:1px solid var(--rule-2)}.method div:last-child{border-bottom:0}}
+
+.tob{display:grid;grid-template-columns:250px 1fr;gap:48px;align-items:start}
+.tob-nav{position:sticky;top:84px;display:grid;border-top:1px solid var(--ink)}
+.tob-nav button{all:unset;cursor:pointer;display:block;padding:16px 14px 16px 16px;border-bottom:1px solid var(--rule);border-left:2px solid transparent;transition:background .2s,border-color .2s}
+.tob-nav button:hover{background:var(--card)}
+.tob-nav button[aria-selected="true"]{border-left-color:var(--accent);background:var(--card)}
+.tob-nav .ind{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tob-nav button[aria-selected="true"] .ind{color:var(--accent)}
+.tob-nav .nm{display:block;font-size:15px;font-weight:600;margin-top:4px;color:var(--ink);line-height:1.4}
+.tob-nav .stt{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.tob-nav:focus-within button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.js .tob-panel{display:none}
+.js .tob-panel.on{display:block;animation:fadein .5s cubic-bezier(.2,.7,.2,1)}
+.tob-panel+.tob-panel{margin-top:72px}
+.js .tob-panel+.tob-panel{margin-top:0}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:1000px){.tob{grid-template-columns:1fr;gap:28px}.tob-nav{position:static;display:flex;overflow-x:auto;border-top:0;border-bottom:1px solid var(--rule);gap:0;scrollbar-width:none;margin:0 -16px;padding:0 16px}.tob-nav::-webkit-scrollbar{display:none}.tob-nav button{flex:none;border:0;border-bottom:2px solid transparent;padding:10px 14px}.tob-nav button[aria-selected="true"]{border-bottom-color:var(--accent);background:transparent}.tob-nav .stt{display:none}.tob-nav .nm{font-size:14px}}
+
+.tp-h .sec{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tp-h h3{font-family:var(--serif);font-size:clamp(26px,2.8vw,36px);font-weight:700;line-height:1.25;margin:10px 0 0}
+.tp-h .thesis{font-family:var(--serif);font-size:clamp(17px,1.6vw,20px);line-height:1.65;color:var(--ink);margin-top:14px;max-width:34em;padding-left:16px;border-left:2px solid var(--accent)}
+.tp-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tp-meta span{font-size:12.5px;color:var(--ink-2);border:1px solid var(--rule);padding:3px 11px;border-radius:999px}
+.tp-meta span b{color:var(--muted);font-weight:400;margin-right:6px}
+.tp-meta span.live{border-color:var(--accent);color:var(--accent)}
+
+.tp-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px;padding-top:28px;border-top:1px solid var(--rule)}
+@media (max-width:760px){.tp-cols{grid-template-columns:1fr;gap:30px}}
+.tp-lbl{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.tp-lbl::before{content:attr(data-n);color:var(--bg);background:var(--ink);width:20px;height:20px;display:grid;place-items:center;font-size:10.5px;letter-spacing:0}
+.kh{list-style:none;display:grid;gap:16px}
+.kh li{font-size:14.5px;color:var(--ink-2);line-height:1.7;padding-left:16px;position:relative}
+.kh li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:6px;border:1px solid var(--accent);transform:rotate(45deg)}
+.kh li b{color:var(--ink);font-weight:600}
+.kh code,.tech code{font-family:var(--mono);font-size:12.5px;background:var(--bg-2);padding:1px 5px;color:var(--ink)}
+.tech{list-style:none;display:grid;gap:16px;counter-reset:t}
+.tech li{display:grid;grid-template-columns:24px 1fr;gap:8px;counter-increment:t;font-size:14.5px;color:var(--ink-2);line-height:1.7}
+.tech li::before{content:counter(t,decimal-leading-zero);font-family:var(--mono);font-size:11.5px;color:var(--accent);padding-top:3px}
+.tech li b{color:var(--ink);font-weight:600;display:block;font-size:15px;margin-bottom:2px}
+
+.tp-fx{margin-top:36px;padding-top:28px;border-top:1px solid var(--rule)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);background:var(--card)}
+.kpis.six{grid-template-columns:repeat(3,1fr)}
+.kpi{padding:20px 20px 18px;border-right:1px solid var(--rule-2)}
+.kpis .kpi:last-child{border-right:0}
+.kpis.six .kpi:nth-child(3n){border-right:0}
+.kpis.six .kpi:nth-child(n+4){border-top:1px solid var(--rule-2)}
+.kpi .v{font-size:30px;font-weight:600;line-height:1.05;letter-spacing:-.02em;font-feature-settings:"tnum" 1}
+.kpi .v small{font-size:.5em;font-weight:500;color:var(--muted);margin-left:3px;letter-spacing:0}
+.kpi:first-child .v{color:var(--accent)}
+.kpi .k{font-size:12.5px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+@media (max-width:760px){.kpis,.kpis.six{grid-template-columns:1fr 1fr}.kpi{border-right:1px solid var(--rule-2)!important}.kpi:nth-child(2n){border-right:0!important}.kpi:nth-child(n+3){border-top:1px solid var(--rule-2)}.kpi .v{font-size:25px}}
+.fx-note{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.demo{margin-top:22px;border:1px solid var(--rule);padding:22px;background:var(--card)}
+.demo .dt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.demo-2{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+@media (max-width:760px){.demo-2{grid-template-columns:1fr}}
+
+/* construction compare table */
+.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmp th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:400;padding:0 12px 8px 0;border-bottom:1px solid var(--ink)}
+.cmp td{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+.cmp td:first-child{color:var(--ink);white-space:nowrap}
+.cmp td:nth-child(2){font-weight:600;color:var(--ink);white-space:nowrap;font-feature-settings:"tnum" 1}
+.cmp tr.me td{color:var(--ink)}
+.cmp tr.me td:nth-child(2){color:var(--accent)}
+.cmp tr.me td:first-child::before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent);margin-right:8px;vertical-align:middle}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;margin-top:4px}
+.flow span{border:1px solid var(--rule);padding:4px 10px;background:var(--bg);white-space:nowrap}
+.flow span.hl{border-color:var(--accent);color:var(--accent)}
+.flow i{font-style:normal;color:var(--muted);font-family:var(--mono);font-size:11px}
+
+/* hospital event card */
+.ev{border:1px solid var(--ink);background:var(--bg)}
+.ev-h{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.ev-h b{color:var(--accent);font-weight:500}
+.ev-b{padding:14px 16px}
+.ev-b h5{font-size:16px;font-weight:700;margin-bottom:10px}
+.ev-b ul{list-style:none;display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+.ev-b ul li{display:flex;gap:8px}
+.ev-b ul li::before{content:"✓";color:var(--accent);font-size:12px}
+.ev-j{margin-top:12px;padding-top:10px;border-top:1px dashed var(--rule);font-size:13.5px;font-weight:600}
+.steps{list-style:none;display:grid;gap:0;font-size:13px}
+.steps li{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule-2)}
+.steps li span{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding-top:3px;color:var(--muted)}
+.steps li.ai span{color:var(--ink)}
+.steps li.hu span{color:var(--accent)}
+.steps li:last-child{border-bottom:0}
+.exp{margin-top:12px;background:var(--ink);color:var(--bg);padding:14px 16px}
+.exp small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;opacity:.7;text-transform:uppercase}
+.exp b{display:block;font-size:14.5px;margin-top:6px;line-height:1.55}
+.alias{display:grid;gap:6px;font-size:12.5px;margin-top:2px}
+.alias div{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:baseline}
+.alias em{font-style:normal;color:var(--muted);font-size:11.5px}
+.alias code{font-family:var(--mono);font-size:12px;color:var(--ink)}
+.alias .to{margin-top:6px;padding-top:8px;border-top:1px solid var(--rule)}
+.alias .to code{color:var(--accent)}
+
+/* agents grid */
+.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.agents div{background:var(--bg);padding:16px}
+.agents b{display:block;font-size:14px;font-weight:600}
+.agents span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.55}
+.agents i{display:block;font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--accent);margin-top:10px}
+@media (max-width:760px){.agents{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.agents{grid-template-columns:1fr}}
+
+/* 7-layer ladder */
+.ladder{display:grid;gap:4px}
+.ladder div{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:9px 12px;border:1px solid var(--rule);background:var(--bg);font-size:13px}
+.ladder div i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.ladder div b{font-weight:600}
+.ladder div span{color:var(--muted);font-size:12px;text-align:right}
+.ladder div.hi{border-color:var(--accent)}
+.ladder div.hi i,.ladder div.hi b{color:var(--accent)}
+.ladder .end{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;border:0;background:none;padding:4px 2px}
+@media (max-width:560px){.ladder div span{display:none}.ladder div{grid-template-columns:24px 1fr}}
+
+/* gates */
+.gates{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.gates div{border:1px solid var(--rule);padding:10px 10px 12px;background:var(--bg);font-size:12px;line-height:1.5;color:var(--ink-2)}
+.gates div b{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400}
+.gates div strong{display:block;font-size:13.5px;color:var(--ink);margin:2px 0 4px}
+.gates div.hard{border-color:var(--accent);background:var(--accent-soft)}
+.gates div.hard b{color:var(--accent)}
+.gates-lg{display:flex;gap:18px;font-size:12px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.gates-lg span::before{content:"";display:inline-block;width:10px;height:10px;border:1px solid var(--rule);margin-right:6px;vertical-align:-1px}
+.gates-lg span.h::before{border-color:var(--accent);background:var(--accent-soft)}
+@media (max-width:900px){.gates{grid-template-columns:repeat(2,1fr)}}
 
 /* ---------- pubs ---------- */
 .pubs{display:grid;grid-template-columns:1fr 1fr;gap:56px}
@@ -309,7 +425,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <li><a href="#path">主线</a></li>
       <li><a href="#skills">能力</a></li>
       <li><a href="#work">代表项目</a></li>
-      <li><a href="#cases">产业落地</a></li>
+      <li><a href="#tob">ToB 服务</a></li>
       <li><a href="#papers">论文专利</a></li>
       <li><a href="#honors">荣誉</a></li>
     </ul>
@@ -370,7 +486,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           <div>
             <h3>零隙智能 · 清华 LEAP Lab <span>创始人 / CEO · 科研成果转化负责人</span></h3>
             <p>产品三轴：多智能体协作框架 × Agent-Native 推理基础设施 × 具身智能。负责战略、技术路线、关键客户与组织搭建，把实验室成果推进到真实订单。</p>
-            <div class="chips"><span>Cooragent</span><span>Telos</span><span>CostRAG</span><span>HEAT</span><span>视频推理加速</span></div>
+            <div class="chips"><span>Cooragent</span><span>Telos</span><span>CostRAG</span><span>HEAT</span><span>视频推理加速</span><span>心脏超声机器人</span></div>
           </div>
           <div class="tagline">Agent · Infra</div>
         </div>
@@ -707,70 +823,325 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   </div>
 </section>
 
-<!-- ================= CASES ================= -->
-<section id="cases">
+<!-- ================= TOB ================= -->
+<section id="tob">
   <div class="wrap">
     <div class="sh rv">
-      <div class="idx mono"><b>04</b> / 产业落地</div>
+      <div class="idx mono"><b>04</b> / ToB 服务</div>
       <div>
-        <h2>进入真实行业：<br>规则守住下限，智能体抬高上限。</h2>
-        <p>行业场景的共同点是容错极低。我的做法始终一致：只读接入既有系统，关键动作留给授权的人，按同一口径先测基线、再比效果。以下案例均已脱敏。</p>
+        <h2>先懂行业，再谈智能。</h2>
+        <p>五个行业，五种完全不同的约束；共同点是容错极低。我交付的不是一个聊天框，而是嵌进业务流程、能按合同口径验收的系统。客户与合作方信息均已脱敏。</p>
       </div>
     </div>
-    <div class="cases">
-      <div class="case rv">
-        <div class="top"><span class="sec">Logistics · World Model</span><span class="st">方案 · 试点设计</span></div>
-        <h3>跨境物流 AI 世界模型</h3>
-        <p>把散落在邮件、企业系统、外部网站和现场的数据，变成一条可校验、可推进、可追溯的货物状态流，覆盖从国内装柜到海外还柜的美国端履约。</p>
-        <div class="kv"><div><b class="num">8</b><span>履约环节</span></div><div><b class="num">10</b><span>业务门控</span></div><div><b class="num">7</b><span>道规则硬拦截</span></div><div><b class="num">8</b><span>协作智能体</span></div></div>
-        <details><summary>展开技术设计</summary>
-          <ul>
-            <li><b>双主轴数据底座：</b>以“柜次 × 货主批次”为主轴，把提单、分单、预约号、托盘标等各阶段编号统一映射到同一批货物；每条事实带来源与版本。</li>
-            <li><b>十道门控前置合规：</b>七道由规则硬拦截（如三单不符不得截单、风控未解不得出 DO），智能体无权解除硬门控。</li>
-            <li><b>提取 → 关联 → 校验 → 推进：</b>八个智能体按同一循环接力；申报、放行、付款等关键动作由授权人员批准。</li>
-            <li><b>数据飞轮：</b>每次批准与修改沉淀为训练数据，分阶段训练风险预测、到港时序、智能预约与约束优化四类专属模型。</li>
-            <li><b>验收方式：</b>先选一条线路测基线，按同一口径对比录入工时、查货次数与差错拦截，再决定是否进入下一阶段。</li>
-          </ul>
-        </details>
+
+    <div class="method rv">
+      <div><i>01</i><b>进现场</b><span>先到一线把痛点、规则和“老师傅经验”问清楚，沉淀成评测集。</span></div>
+      <div><i>02</i><b>治数据</b><span>只读接入既有系统，把多源数据对齐到同一个业务实体上。</span></div>
+      <div><i>03</i><b>立门控</b><span>规则硬拦截守住底线，智能体无权越过；红线动作只交给人。</span></div>
+      <div><i>04</i><b>编智能体</b><span>智能体推进流程，人在关键节点拍板，每一步都留痕。</span></div>
+      <div><i>05</i><b>测基线</b><span>同一口径先测后比；每次批准与修改回流，形成数据飞轮。</span></div>
+    </div>
+
+    <div class="tob">
+      <div class="tob-nav rv" role="tablist" aria-label="ToB 案例">
+        <button role="tab" aria-selected="true" aria-controls="tb-build" id="tbt-build"><span class="ind">Construction</span><span class="nm">施工进度计划大模型</span><span class="stt">生产上线 · 142 个项目</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tb-med" id="tbt-med"><span class="ind">Healthcare Facility</span><span class="nm">质子中心运维智能体</span><span class="stt">现场运行 · 944 个测点</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tb-sales" id="tbt-sales"><span class="ind">Industrial Robotics</span><span class="nm">多 Agent 智能销售平台</span><span class="stt">签约交付 · 6 个 Agent</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tb-token" id="tbt-token"><span class="ind">Compute · Token</span><span class="nm">Token 工厂与算力运营</span><span class="stt">已上线 · 105P 国产算力</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tb-log" id="tbt-log"><span class="ind">Logistics</span><span class="nm">跨境物流 AI 世界模型</span><span class="stt">方案 · 试点设计</span></button>
       </div>
-      <div class="case rv">
-        <div class="top"><span class="sec">Healthcare · Facility Ops</span><span class="st">案例运行中</span></div>
-        <h3>大型医疗设施运维智能体</h3>
-        <p>面向某大型质子治疗中心：六大系统高度耦合，一次附属设施波动就可能中断当日治疗计划。把设备遥测、巡检与工单整理到统一的设备与测点层级。</p>
-        <div class="kv"><div><b class="num">944</b><span>接入测点</span></div><div><b class="num">107</b><span>专家确认的检测器</span></div><div><b class="num">2,500+</b><span>配套设备</span></div></div>
-        <details><summary>展开技术设计</summary>
-          <ul>
-            <li><b>只读接入：</b>不替换院内既有系统，多源测点归并到统一的设备—测点层级。</li>
-            <li><b>事件而非告警：</b>把同一异常的多条信号归并成附带证据的运维事件，交给责任人处置、复检与归档。</li>
-            <li><b>专家在环：</b>检测规则经专家审核后才生效；处置记录沉淀为经验库，供后续同类事件检索。</li>
-            <li><b>严苛约束：</b>UPS 0 毫秒切换、工艺空调 ±0.5℃、冷却水 ±0.5℃ 等指标作为检测器设计的硬边界。</li>
-          </ul>
-        </details>
-      </div>
-      <div class="case rv">
-        <div class="top"><span class="sec">Medical Robotics</span><span class="st">联合研发</span></div>
-        <h3>全自主心脏超声机器人</h3>
-        <p>与医疗机器人企业联合研发，把超声感知、扫查决策与机械臂控制接成闭环；我主导了项目的首轮融资与工程团队组织。</p>
-        <div class="kv"><div><b class="serif" style="font-size:20px">Nature BME</b><span>Research Highlight</span></div></div>
-        <details><summary>展开</summary>
-          <ul>
-            <li><b>感知—决策—控制全链路：</b>从超声图像理解到扫查路径决策，再到机器人运动控制。</li>
-            <li><b>学术认可：</b>项目入选 <i>Nature Biomedical Engineering</i> Research Highlight，由主编撰文推荐。</li>
-          </ul>
-        </details>
-      </div>
-      <div class="case rv">
-        <div class="top"><span class="sec">Token Factory · 国产算力</span><span class="st">已上线</span></div>
-        <h3>Token 工厂与国产算力运营</h3>
-        <p>把推理优化方法落到可计量、可销售的产能上：语言模型 Token 与视频生成秒数，同一套接口交付。合作方出平台与算力，我们提供全部推理技术。</p>
-        <div class="kv"><div><b class="num">105P</b><span>联合运营昇腾 910C 算力</span></div><div><b class="num">152</b><span>可调用国产模型</span></div><div><b class="num">2.6–5<small style="font-size:.55em">折</small></b><span>热门模型对比官方价</span></div></div>
-        <details><summary>展开技术设计</summary>
-          <ul>
-            <li><b>EryFlow 七层优化底座：</b>IDC 环境感知 → 算力调度 → 推理性能 → 显存 → KV-Cache → 智能体行为规范 → 自演进大脑，从一度电到一个有效 Token 逐层压缩损耗。</li>
-            <li><b>低价来自持续生效的技术：</b>量化、蒸馏与计算重构；算子级优化每项与官方实现数值对齐；画质不达标不上线。</li>
-            <li><b>开源回馈：</b>Telos 昇腾适配与视频推理优化配方整理中，拟提交至 CANN 官方推理配方仓库。</li>
-          </ul>
-        </details>
+
+      <div class="tob-panels rv">
+
+        <!-- 1. Construction -->
+        <article class="tob-panel on" role="tabpanel" id="tb-build" aria-labelledby="tbt-build">
+          <div class="tp-h">
+            <div class="sec">Construction · 施工计划管理</div>
+            <h3>施工进度计划大模型</h3>
+            <p class="thesis">通用大模型写不出一份能指导施工的总进度计划：它不懂工序穿插，也算不出关键线路。</p>
+            <div class="tp-meta"><span><b>客户</b>某特级建筑央企工程局</span><span><b>形态</b>嵌入智慧工地平台 · 专有云</span><span class="live">2025.07 生产环境上线</span></div>
+          </div>
+          <div class="tp-cols">
+            <div>
+              <div class="tp-lbl" data-n="1">行业 Knowhow</div>
+              <ul class="kh">
+                <li><b>计划“两张皮”。</b>企业考核的计划和现场实际执行脱节；年轻项目团队缺少全专业、全过程经验，工期滞后往往到了节点才暴露。</li>
+                <li><b>一份总计划就是几千条工序。</b>分部 → 区段 / 楼层 → 工序，主体、二次结构、幕墙、机电跨专业穿插，加上流水施工的强制逻辑，共同决定关键线路。</li>
+                <li><b>真实进度不在计划里。</b>它散落在质量验收单、监理纪要、施工周报和塔吊 / 电梯影像中，每个系统的叫法和粒度都不一样。</li>
+                <li><b>通用大模型逐行生成，有四个硬伤：</b>远距离逻辑关系建模不足；受上下文限制，行数一多就生成不全；工期不可解释，控制性节点偏差大；两次运行结果不一致。</li>
+              </ul>
+            </div>
+            <div>
+              <div class="tp-lbl" data-n="2">技术思路</div>
+              <ol class="tech">
+                <li><div><b>编制：模型只做它擅长的部分</b>信息抽取 Agent 从施工组织设计中读出 90+ 个必填字段；先按 WBS 任务树生成，再在任务有向无环图上补全跨专业和专业内的穿插逻辑并自动消环；工期由工效知识库 RAG 加工期切分算法给出，关键线路交给确定性引擎计算。</div></li>
+                <li><div><b>预警：从验收单反推真实进度</b>多源数据先标准化，再用向量、BM25、关键字三路召回，分组匹配后由验证 Agent 复核；延误沿关键路径和父子关系做网络传播，按项目、子公司、公司、工程局四级亮灯。</div></li>
+                <li><div><b>训练：行业知识 + 项目数据 + 专家经验</b>基于 150+ 个高质量历史项目构造 15,000+ 道标注题，组织 110 名五年以上经验的工程技术人员参与标注与评测。</div></li>
+                <li><div><b>交付：长在客户已有的系统里</b>通过 SSO 嵌入智慧工地平台，部署在企业专有云；只拉取必要数据，并通过第三方安全渗透测试后才上线。</div></li>
+              </ol>
+            </div>
+          </div>
+          <div class="tp-fx">
+            <div class="tp-lbl" data-n="3">效果展示</div>
+            <div class="kpis">
+              <div class="kpi"><div class="v">98<small>%</small></div><div class="k">监控节点预警匹配准确率，94 个项目满分</div></div>
+              <div class="kpi"><div class="v">142<small>个</small></div><div class="k">房建项目上线预警（9 → 59 → 142 分批推广）</div></div>
+              <div class="kpi"><div class="v">~10k<small>条</small></div><div class="k">可直接生成的工序级总进度计划</div></div>
+              <div class="kpi"><div class="v">1<small>项</small></div><div class="k">发明专利已授权；2025.12 通过专家评审结项</div></div>
+            </div>
+            <div class="demo">
+              <div class="dt"><span>同一份施组文件，谁能生成可用的总进度计划</span><span>企业专家组统一打分</span></div>
+              <table class="cmp">
+                <tr><th>方案</th><th>生成规模</th><th>评价</th></tr>
+                <tr class="me"><td>本系统</td><td>约 10,000 条</td><td>考虑方案逻辑、工序穿插、关键线路与强制条件；多轮评测均分 70</td></tr>
+                <tr><td>传统计划软件</td><td>—</td><td>只能靠脚本和规则做模板化，无法自动生成完整计划</td></tr>
+                <tr><td>通用大模型 A</td><td>16 条</td><td>粒度过粗，无法指导施工</td></tr>
+                <tr><td>通用大模型 B</td><td>约 100 条</td><td>受输出长度限制被截断</td></tr>
+                <tr><td>通用大模型 C</td><td>较粗</td><td>工期、任务、逻辑大面积错误</td></tr>
+              </table>
+              <div class="dt" style="margin:22px 0 10px"><span>编制链路</span></div>
+              <div class="flow"><span>施组文件</span><i>→</i><span>90+ 字段抽取</span><i>→</i><span>WBS 任务树</span><i>→</i><span>工序 DAG 补全 · 消环</span><i>→</i><span>工期 RAG</span><i>→</i><span class="hl">关键线路引擎</span><i>→</i><span>总进度计划</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Healthcare -->
+        <article class="tob-panel" role="tabpanel" id="tb-med" aria-labelledby="tbt-med">
+          <div class="tp-h">
+            <div class="sec">Healthcare Facility · 关键设施运维</div>
+            <h3>质子治疗中心关键设施运维智能体</h3>
+            <p class="thesis">现场从不缺告警；缺的是判断：这些信号是不是同一件事，该谁去办，办完了没有。</p>
+            <div class="tp-meta"><span><b>客户</b>某质子治疗中心</span><span><b>形态</b>院内本地部署 · 只读接入</span><span class="live">2026.11 现场运行</span></div>
+          </div>
+          <div class="tp-cols">
+            <div>
+              <div class="tp-lbl" data-n="1">行业 Knowhow</div>
+              <ul class="kh">
+                <li><b>质子中心是六大系统耦合成的一台巨型设备。</b>一次冷却水或供电波动，就可能中断当天全部治疗计划。工艺空调 ±0.5℃、冷却水 ±0.5℃、UPS 0 毫秒切换都是硬约束。</li>
+                <li><b>同一个测点有三种叫法。</b>点表里叫 <code>1A号系统_供水PH</code>，巡检表写 <code>1A# PH值</code>，群聊里是一句“1A 的 pH 又是 8.6”。库里的值是文本，时间是毫秒戳，单位为空，测点还会挂错设备。</li>
+                <li><b>规则本身也会打架。</b>规则模板写 pH 7–8.5，巡检标准却是 7–8：阈值需要专家裁决，不能让模型自己定。</li>
+                <li><b>医院的三条底线：</b>只读不控，数据不出院，每一步留痕。</li>
+              </ul>
+            </div>
+            <div>
+              <div class="tp-lbl" data-n="2">技术思路</div>
+              <ol class="tech">
+                <li><div><b>数据治理</b>自动认出同一个测点、纠错补缺、统一格式（文本转数值，时间对齐到 1 分钟），把 944 个测点整理成“系统 → 子系统 → 设备 → 测点”四级结构。</div></li>
+                <li><div><b>事件，而不是告警</b>每条数据都要过“识别 → 理解 → 抽取 → 关联”四步，读数、群聊和填报被归并成同一个运维事件，附上证据和初步判断。</div></li>
+                <li><div><b>自驱动的业务流</b>开事件 → 现场核对 → 查相似案例 → 主管拍板 → 处置填报 → 复检 → 归档。关键节点经企业微信推给一位责任人，复检回到正常值才算关闭。</div></li>
+                <li><div><b>安全边界</b>院内服务器部署，只读接入楼宇自控、能耗、医用气体、巡检工单与群聊，不写入、不下发任何控制指令；云端大模型只接收去敏后的文字，也可换成院内模型；检测器须经专家确认才生效。</div></li>
+              </ol>
+            </div>
+          </div>
+          <div class="tp-fx">
+            <div class="tp-lbl" data-n="3">效果展示</div>
+            <div class="kpis six">
+              <div class="kpi"><div class="v">944<small>个</small></div><div class="k">测点接入，覆盖工艺冷却水、纯水、空调、强电</div></div>
+              <div class="kpi"><div class="v">115<small>万条/天</small></div><div class="k">读数自动清洗、对齐</div></div>
+              <div class="kpi"><div class="v">1,896<small>个</small></div><div class="k">运维事件自动生成</div></div>
+              <div class="kpi"><div class="v">1,995<small>次</small></div><div class="k">自动诊断，每次都附证据</div></div>
+              <div class="kpi"><div class="v">107<small>个</small></div><div class="k">检测器经专家确认生效</div></div>
+              <div class="kpi"><div class="v">518<small>条</small></div><div class="k">运维经验沉淀入库，现每天新增 4–5 条</div></div>
+            </div>
+            <p class="fx-note">现场实测：2026-11-03 至 11-28。</p>
+            <div class="demo demo-2">
+              <div>
+                <div class="dt"><span>一个真实事件的完整闭环</span><span>示例</span></div>
+                <div class="ev">
+                  <div class="ev-h"><span>EVENT · 主冷源</span><b>证据 4 / 4</b></div>
+                  <div class="ev-b">
+                    <h5>主冷源供水泵前压力高</h5>
+                    <ul><li>泵前 4.23 bar，越过 4 bar 阈值</li><li>泵后、混水泵压力同步升高</li><li>就地表读数 4.2 bar，与远传一致</li><li>历史 20 次填报，0 次误报</li></ul>
+                    <div class="ev-j">判断：系统整体压力抬升，先查阀门 → 推给当班运维工程师</div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="dt"><span>人机分工</span></div>
+                <ol class="steps">
+                  <li class="ai"><span>AI</span>开事件，查到相似案例</li>
+                  <li class="hu"><span>主管</span>同意，先关小旁通阀</li>
+                  <li class="hu"><span>工程师</span>填报：旁通阀开度偏大，已调整</li>
+                  <li class="ai"><span>AI</span>复检回到 3.85 bar，关闭事件</li>
+                </ol>
+                <div class="exp"><small>运维经验库 +1</small><b>泵前压力高、泵后同步升：先查旁通阀开度。下次同类事件，判断直接带上这一条。</b></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Sales platform -->
+        <article class="tob-panel" role="tabpanel" id="tb-sales" aria-labelledby="tbt-sales">
+          <div class="tp-h">
+            <div class="sec">Industrial Robotics · 销售智能化</div>
+            <h3>防爆机器人多 Agent 智能销售平台</h3>
+            <p class="thesis">防爆机器人不是标品。防爆等级选错了，后果是安全事故，而不是退货。</p>
+            <div class="tp-meta"><span><b>客户</b>某防爆特种机器人企业</span><span><b>场景</b>石油 · 化工 · 电力 · 出海</span><span class="live">签约交付</span></div>
+          </div>
+          <div class="tp-cols">
+            <div>
+              <div class="tp-lbl" data-n="1">行业 Knowhow</div>
+              <ul class="kh">
+                <li><b>选型由工况决定。</b>防爆等级、载荷、续航等十余项参数必须和客户现场匹配；石油、化工、电力三类客户关心的问题完全不同。</li>
+                <li><b>预算分档决定方案组合。</b>50 万以下、50–200 万、200 万以上三档，对应不同的型号、配件与服务方案。</li>
+                <li><b>出海市场要求严苛。</b>中东油气等市场需要阿拉伯语等多语种 7×24 服务；报价必须和 ERP 价格主数据一分不差。</li>
+                <li><b>销售经验藏在赢单记录里。</b>历史赢单就是最好的评测真值，比任何人工标注都可靠。</li>
+              </ul>
+            </div>
+            <div>
+              <div class="tp-lbl" data-n="2">技术思路</div>
+              <ol class="tech">
+                <li><div><b>六个 Agent 分工协作</b>客服、需求分析、方案推荐、报价订单、客户跟进、数据分析，基于 Cooragent 编排，按销售漏斗接力。</div></li>
+                <li><div><b>MCP 统一对接业务系统</b>用 MCP 协议连接产品数据库、ERP 和 CRM，REST / Webhook 接入既有系统；支持本地化部署和混合云。</div></li>
+                <li><div><b>推荐 = 多 Agent 协同决策</b>综合防爆等级和场景适配性打分，以专家双盲打分校准；离线回灌历史赢单做回归。</div></li>
+                <li><div><b>按企业级标准交付</b>Helm 灰度发布、故障注入自愈、等保与渗透测试；客户敏感字段用国密 SM3 加盐脱敏。</div></li>
+              </ol>
+            </div>
+          </div>
+          <div class="tp-fx">
+            <div class="tp-lbl" data-n="3">效果展示</div>
+            <div class="kpis">
+              <div class="kpi"><div class="v">≥85<small>%</small></div><div class="k">推荐 Top-3 命中率，以 300 单历史赢单为真值</div></div>
+              <div class="kpi"><div class="v">100<small>%</small></div><div class="k">报价价格准确率，与 ERP 价格主数据逐条比对</div></div>
+              <div class="kpi"><div class="v">≤2<small>s</small></div><div class="k">单 Agent P95 响应；≥500 并发会话</div></div>
+              <div class="kpi"><div class="v">60<small>s</small></div><div class="k">随机杀掉 30% Pod 后自愈，业务成功率 ≥99%</div></div>
+            </div>
+            <p class="fx-note">以上为合同约定的验收指标与测试方法：500 条脱敏历史对话回放、300 单赢单离线回灌、专家双盲打分、30 天真实并行试运行。</p>
+            <div class="demo">
+              <div class="dt"><span>六个 Agent 与各自的验收线</span><span>Cooragent × MCP</span></div>
+              <div class="agents">
+                <div><b>智能客服</b><span>中、英、阿拉伯语 7×24 咨询，接入产品知识库</span><i>语言检测 ≥98%</i></div>
+                <div><b>需求分析</b><span>识别行业与预算，抽取防爆等级、载荷、续航等 12 项参数</span><i>参数召回 ≥92%</i></div>
+                <div><b>方案推荐</b><span>型号、配件与服务方案匹配，场景适配性打分</span><i>与专家打分误差 ≤0.5</i></div>
+                <div><b>报价与订单</b><span>个性化报价单，对接 ERP 与支付通道</span><i>生成 ≤3s · 价格 100%</i></div>
+                <div><b>客户跟进</b><span>销售漏斗状态机，自动发跟进邮件和会议提醒</span><i>状态转换 ≥96%</i></div>
+                <div><b>数据分析</b><span>实时销售看板与转化率分析</span><i>延迟 ≤5min · 误差 ≤±1%</i></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Token factory -->
+        <article class="tob-panel" role="tabpanel" id="tb-token" aria-labelledby="tbt-token">
+          <div class="tp-h">
+            <div class="sec">Compute · Token Infrastructure</div>
+            <h3>Token 工厂与国产算力运营</h3>
+            <p class="thesis">算力方卖的是 GPU 时，客户要买的是“有效完成的任务”。两者之间的损耗，就是技术的价值所在。</p>
+            <div class="tp-meta"><span><b>合作方</b>算力运营方 · A 股上市 IT 企业</span><span><b>算力</b>昇腾 910B / 910C</span><span class="live">平台已上线 · 战略合作已签约</span></div>
+          </div>
+          <div class="tp-cols">
+            <div>
+              <div class="tp-lbl" data-n="1">行业 Knowhow</div>
+              <ul class="kh">
+                <li><b>推理已占 AI 算力消耗的 80–90%，</b>但真正转化为有效 Token 的不到四分之一，其余都耗在重试、冗余上下文和重复计算上。</li>
+                <li><b>名义 Token 单价会误导人。</b>便宜模型试三次，可能比贵模型一次做对还贵。所以合作口径统一为“有效成功任务成本”，即总可归属成本除以达标完成的任务数。</li>
+                <li><b>算力方的痛点不是缺卡。</b>同样的电和卡，产出不了更多可卖的产能；需要一套可计量、可对账的联合运营机制。</li>
+                <li><b>国产算力栈要专门适配。</b>MindIE / CANN 上的推理优化不能照搬 CUDA 生态的经验。</li>
+              </ul>
+            </div>
+            <div>
+              <div class="tp-lbl" data-n="2">技术思路</div>
+              <ol class="tech">
+                <li><div><b>七层全栈优化</b>从 IDC 感知一路做到智能体行为规范，逐层压缩“一度电 → 一个有效 Token”之间的损耗（见右下图）。</div></li>
+                <li><div><b>资源层 × 技术层分工</b>合作方负责算力、机房、运维与计量对账；我们交付全部推理技术栈、评测、可观测性与成本治理。</div></li>
+                <li><div><b>先测基线，再谈投入</b>在同一负载、数据集、模型版本和质量门槛下，对比成本、成功率、P95 时延、吞吐与缓存命中率；分四个阶段推进，每阶段都有明确的进入条件。</div></li>
+                <li><div><b>交付形态</b>同一套接口交付两类可售产能：语言模型 Token 和视频生成秒数。</div></li>
+              </ol>
+            </div>
+          </div>
+          <div class="tp-fx">
+            <div class="tp-lbl" data-n="3">效果展示</div>
+            <div class="kpis">
+              <div class="kpi"><div class="v">105<small>P</small></div><div class="k">联合运营昇腾 910C 算力，承载 Token 生产</div></div>
+              <div class="kpi"><div class="v">152<small>个</small></div><div class="k">可调用国产模型，来自 23 家厂商</div></div>
+              <div class="kpi"><div class="v">2.6–5<small>折</small></div><div class="k">热门模型价格相对官方定价</div></div>
+              <div class="kpi"><div class="v">1/5–1/10</div><div class="k">全栈优化后的推理成本（相对未优化基线）</div></div>
+            </div>
+            <div class="demo demo-2">
+              <div>
+                <div class="dt"><span>商业验证</span></div>
+                <ul class="kh">
+                  <li><b>A 股上市公司：</b>算力提供方向的 Token 效率战略合作，已签约。</li>
+                  <li><b>区域科技集成商：</b>Token 服务集采，多笔已签约。</li>
+                  <li><b>科技与互联网企业：</b>Token 用量与效率优化，招投标 / POC 推进中。</li>
+                  <li><b>开源回馈：</b>Telos 昇腾适配与视频推理优化配方整理中，拟提交至 CANN 官方推理配方仓库。</li>
+                </ul>
+              </div>
+              <div>
+                <div class="dt"><span>七层优化栈</span></div>
+                <div class="ladder">
+                  <div class="end"><span>电力 · 能源</span><span>↓</span></div>
+                  <div><i>01</i><b>IDC 环境感知</b><span>算力 / 电力 / 网络</span></div>
+                  <div><i>02</i><b>算力自适应调度</b><span>忙扩闲缩</span></div>
+                  <div class="hi"><i>03</i><b>推理性能优化</b><span>兼容 MindIE / CANN</span></div>
+                  <div><i>04</i><b>显存优化</b><span>存储换显存</span></div>
+                  <div class="hi"><i>05</i><b>KV-Cache 优化</b><span>前缀复用 · 分布式池</span></div>
+                  <div class="hi"><i>06</i><b>智能体行为规范</b><span>Telos</span></div>
+                  <div><i>07</i><b>自演进大脑</b><span>RSI 自动寻优</span></div>
+                  <div class="end"><span>有效 Token</span><span>✓</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Logistics -->
+        <article class="tob-panel" role="tabpanel" id="tb-log" aria-labelledby="tbt-log">
+          <div class="tp-h">
+            <div class="sec">Logistics · 跨境履约</div>
+            <h3>跨境物流 AI 世界模型</h3>
+            <p class="thesis">一票货的真相散落在提单、邮件、码头网站和群消息里。AI 要做的第一件事不是决策，而是把这些事实对齐到同一批货上。</p>
+            <div class="tp-meta"><span><b>客户</b>某跨境物流企业 · 美国端履约</span><span><b>范围</b>国内装柜 → 海外还柜，8 个环节</span><span>方案 · 试点设计</span></div>
+          </div>
+          <div class="tp-cols">
+            <div>
+              <div class="tp-lbl" data-n="1">行业 Knowhow</div>
+              <ul class="kh">
+                <li><b>拼箱多业主。</b>同一个柜里，一个分单被扣、其他分单已放行，所以状态要先按分单判断，再汇总到柜。</li>
+                <li><b>三方放行。</b>海关、船司、码头三路并行，任何一方变化都要重算可提状态；三方冲突时以码头为准。</li>
+                <li><b>编号各管一段。</b>提单号 / 分单号、柜号（要和航次组合才唯一）、预约号、托盘标，在不同阶段切换维度。</li>
+                <li><b>字段级校验。</b>柜号要过 ISO 6346 校验位，铅封要三处一致，VGM 与毛重的差值要在允许范围内。</li>
+                <li><b>费用归属。</b>滞箱费等柜级费用要分摊到货主批次；有费用没归属，就不能关单。</li>
+              </ul>
+            </div>
+            <div>
+              <div class="tp-lbl" data-n="2">技术思路</div>
+              <ol class="tech">
+                <li><div><b>双主轴数据底座</b>以“柜次 × 货主批次”为主轴，分四个层级，任何编号都能定位到货物；每条事实都带来源和版本。</div></li>
+                <li><div><b>十道门控</b>合规检查前置，其中七道由规则硬拦截，不依赖 AI 判断，智能体也无权解除。</div></li>
+                <li><div><b>八个智能体接力</b>统一循环：感知事件 → 调用工具 → 提交批准 → 交给下一棒。报关申报、放 DO、报价、付款、解除风控等红线动作不交给智能体；邮件和群消息只当数据，不能指挥智能体。</div></li>
+                <li><div><b>数据飞轮</b>每次批准和修改都沉淀为训练数据，分阶段训练风险、到港时序、预约与调度四类模型；上线顺序为离线评估 → 影子运行 → 小范围 → 全量，每一步都可回滚。</div></li>
+              </ol>
+            </div>
+          </div>
+          <div class="tp-fx">
+            <div class="tp-lbl" data-n="3">效果展示</div>
+            <div class="kpis">
+              <div class="kpi"><div class="v">10<small>道</small></div><div class="k">业务门控，其中 7 道规则硬拦截</div></div>
+              <div class="kpi"><div class="v">8<small>个</small></div><div class="k">协作智能体，关键动作由人批准</div></div>
+              <div class="kpi"><div class="v">10<small>个</small></div><div class="k">方案模块，分三期上线</div></div>
+              <div class="kpi"><div class="v">1<small>条线路</small></div><div class="k">先测基线，再按同一口径验收</div></div>
+            </div>
+            <p class="fx-note">本案例处于方案与试点设计阶段，以上为设计规模，不是已实现的成效；试点按录入工时、查货次数、差错拦截等指标同口径对比。</p>
+            <div class="demo">
+              <div class="dt"><span>十道门控</span><span>按提单 / 柜次 / 批次 / 托盘分层判断</span></div>
+              <div class="gates">
+                <div class="hard"><b>G1</b><strong>接单确认</strong>货物属性未确认，不得订舱</div>
+                <div><b>G2</b><strong>收货</strong>实测与申报有差异时提示</div>
+                <div class="hard"><b>G3</b><strong>铅封截单</strong>三单不符，不得发出</div>
+                <div><b>G4</b><strong>在途</strong>跟踪每一版 ETA 与风险</div>
+                <div class="hard"><b>G5</b><strong>清关就绪</strong>风控或件数不符，不得提交</div>
+                <div class="hard"><b>G6</b><strong>可提柜</strong>风控期间不得出 DO</div>
+                <div class="hard"><b>G7</b><strong>入库</strong>没有放货指令，不得拆柜</div>
+                <div class="hard"><b>G8</b><strong>装车校验</strong>五项不一致即亮红灯</div>
+                <div><b>G9</b><strong>签收</strong>POD 留证，破损开争议</div>
+                <div class="hard"><b>G10</b><strong>还柜结算</strong>费用未归属，不得关单</div>
+              </div>
+              <div class="gates-lg"><span class="h">规则硬拦截（智能体无权解除）</span><span>提示 / 跟踪</span></div>
+            </div>
+          </div>
+        </article>
+
       </div>
     </div>
   </div>
@@ -900,6 +1271,16 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}
   });},{rootMargin:'-45% 0px -50% 0px'});
   links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)so.observe(s);});
+  // ToB tabs
+  document.documentElement.classList.add('js');
+  var tabs=[].slice.call(document.querySelectorAll('.tob-nav [role=tab]'));
+  function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on);});
+    if(focus)t.focus(); if(innerWidth<1000)t.scrollIntoView({block:'nearest',inline:'center'});}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t);});
+    t.addEventListener('keydown',function(e){var d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;
+      if(d){e.preventDefault();sel(tabs[(i+d+tabs.length)%tabs.length],true);}});});
+  if(tabs[0])sel(tabs[0]);
   // lightbox
   var lb=document.getElementById('lb');
   document.querySelectorAll('.aw').forEach(function(b){b.addEventListener('click',function(){
