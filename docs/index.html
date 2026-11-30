@@ -414,6 +414,64 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.bar .fill{transition:none}html{scroll-behavior:auto}}
 .no-js .rv{opacity:1;transform:none}
+
+/* ===== calm overrides ===== */
+:root{--mono:"Inter","PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+.mono,.sh .idx,.stat .s,.edu h4,.cap .n,.cap ul,.ph .meta .cat,.pb .side .lbl,.metrics .t,.fig .cap-t,.bar,.reject td,
+.tob-nav .ind,.tp-h .sec,.tp-lbl,.demo .dt,.method i,.pi .vn,.plist h4,.gates div b,.ladder div i,.ladder .end,.ev-h,.steps li span,.mech li::before,.tech li::before{
+  text-transform:none!important;letter-spacing:0!important}
+.kh code,.tech code,.alias code{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.hero .eyebrow{font-size:14px;color:var(--muted)}
+.hero h1 em{background:none}
+.sh .idx{font-size:14px}
+.sh .idx b{color:var(--muted);font-weight:500;margin-right:2px}
+.stat .s{font-size:12px}
+.layer{grid-template-columns:110px 1fr}
+.layer::before{display:none}
+.layer .yr{font-size:13px}
+.chips{gap:4px 0;color:var(--ink-2)}
+.chips span::before{display:none}
+.chips span:not(:last-child)::after{content:"·";margin:0 10px;color:var(--muted)}
+.edu h4{font-size:13px}
+.cap .n{font-size:13px;color:var(--muted)}
+.cap ul{font-size:13px;gap:4px}
+.cap .proof b{color:var(--muted)}
+.ph{grid-template-columns:1fr;gap:0}
+.ph .meta{display:flex;gap:12px;align-items:baseline;margin-bottom:12px}
+.ph .meta .no{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--muted)}
+.ph .meta .cat{font-size:14px;color:var(--muted)}
+.ph .thesis{font-size:clamp(18px,1.7vw,21px);max-width:none}
+.ph .role{border:0;padding:0;border-radius:0;color:var(--muted);font-size:13.5px;margin-top:12px}
+.ph .role::before{display:none}
+.pb{grid-template-columns:1fr 340px;gap:48px;margin-top:32px}
+.pb .side{grid-column:1/-1;order:3;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;padding-top:16px;border-top:1px solid var(--rule-2)}
+.pb .side .lbl{font-size:13px;margin:0}
+.pb .side .stack{display:none}
+.pb .side span{max-width:60em}
+.mech li::before,.tech li::before{font-family:var(--sans);color:var(--muted);font-size:12.5px}
+.metrics .t{font-size:13px}
+.fig .cap-t{font-size:12.5px}
+.proj{padding:48px 0 56px}
+@media (max-width:900px){.pb{grid-template-columns:1fr;gap:28px}}
+.method i{color:var(--muted);font-size:13px}
+.tob-nav .ind{display:none}
+.tob-nav button{padding:14px 16px}
+.tp-h .sec{font-size:13px;color:var(--muted)}
+.tp-h .thesis{border-left:0;padding-left:0;font-size:clamp(17px,1.5vw,19px)}
+.tp-meta{gap:0;font-size:13px}
+.tp-meta span{border:0;padding:0;border-radius:0;color:var(--ink-2)}
+.tp-meta span:not(:last-child)::after{content:"|";margin:0 12px;color:var(--rule)}
+.tp-meta span.live{color:var(--accent)}
+.tp-lbl{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:14px}
+.tp-lbl::before{display:none}
+.kh{gap:12px}
+.kh li::before{width:8px;height:1px;border:0;background:var(--muted);transform:none;top:.85em}
+.demo .dt{font-size:12.5px}
+.pi .vn{color:var(--muted);font-size:12.5px}
+.plist h4{font-size:13px}
+.hl b{color:var(--ink-2);font-weight:500}
+.ev-h{font-size:12px}
+.steps li span{font-size:12px}
 </style>
 </head>
 <body class="no-js">
@@ -437,7 +495,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="eyebrow mono"><span><i>●</i>&nbsp; AI Systems Engineer · Founder</span><span>智能体</span><span>推理基础设施</span><span>具身智能</span><span>大规模系统</span></div>
+    <div class="eyebrow">智能体 · 推理基础设施 · 具身智能 · 大规模系统</div>
     <h1 class="rv">把前沿 AI 研究，<br><span class="nb">做成<em>跑得动、算得清、落得了地</em></span><br>的系统。</h1>
     <div class="hero-grid">
       <div class="rv">
@@ -488,7 +546,6 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
             <p>产品三轴：多智能体协作框架 × Agent-Native 推理基础设施 × 具身智能。负责战略、技术路线、关键客户与组织搭建，把实验室成果推进到真实订单。</p>
             <div class="chips"><span>Cooragent</span><span>Telos</span><span>CostRAG</span><span>HEAT</span><span>视频推理加速</span><span>心脏超声机器人</span></div>
           </div>
-          <div class="tagline">Agent · Infra</div>
         </div>
         <div class="layer rv" style="--o:.75">
           <div class="yr">2022 — 2024</div>
@@ -496,7 +553,6 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
             <h3>航天九院 · 无人体系中心 <span>主任级技术专家</span></h3>
             <p>0→1 主导无人体系分布式计算平台：云边端一体化异构计算引擎、基于 DDS 的低延迟通信中间件、模型推理与算子自动优化平台。</p>
           </div>
-          <div class="tagline">Edge · Heterogeneous</div>
         </div>
         <div class="layer rv" style="--o:.55">
           <div class="yr">2021 — 2022</div>
@@ -505,7 +561,6 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
             <p>0→1 组建团队，建立召回 / 粗排 / 精排、特征平台、在线推理与 A/B 实验的完整体系，直接服务数亿级营收场景。</p>
             <div class="chips"><span>日均亿级请求</span><span>核心模型性能 +100%</span><span>在线延迟 −40%</span><span>训练资源利用率 30%→80%</span></div>
           </div>
-          <div class="tagline">Serving · Ranking</div>
         </div>
         <div class="layer rv" style="--o:.38">
           <div class="yr">2017 — 2021</div>
@@ -514,7 +569,6 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
             <p>0→1 组建云团队，建设 KVM 虚拟化云、深度学习云与 GPU / CPU 异构混合调度，支撑视频、广告、推荐、搜索等核心业务。</p>
             <div class="chips"><span>10 万+ 线上虚拟机</span><span>2 项发明专利（唯一发明人）</span><span>单季搜索广告收入 +1.5%</span><span>IIG 事业部优秀奖</span></div>
           </div>
-          <div class="tagline">Cloud · Virtualization</div>
         </div>
         <div class="layer rv" style="--o:.22">
           <div class="yr">2016 — 2017</div>
@@ -522,7 +576,6 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
             <h3>新华三 <span>内核驱动工程师</span></h3>
             <p>负责核心路由器 CR19000 虚拟化平台的内核、驱动与网络协议栈；参与 VXLAN 与虚拟网络功能开发、数据面性能调优与硬件加速适配。</p>
           </div>
-          <div class="tagline">Kernel · Network</div>
         </div>
       </div>
       <aside class="edu rv">
@@ -591,7 +644,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <!-- Cooragent -->
     <article class="proj" id="cooragent">
       <div class="ph rv">
-        <div class="meta"><div class="no">01</div><div class="cat">Agent Framework · 开源</div></div>
+        <div class="meta"><div class="no">01</div><div class="cat">多智能体框架 · 开源</div></div>
         <div>
           <h3>Cooragent<small>多智能体协作框架</small></h3>
           <p class="thesis">如果一句话就能造出一个智能体，<br>下一个问题是：让它们自己组队干活。</p>
@@ -615,7 +668,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           </ol>
         </div>
         <div class="metrics rv">
-          <div class="t">Outcomes</div>
+          <div class="t">成果</div>
           <div class="m"><div class="v num ac">1.7k<small>+ Star</small></div><div class="k">GitHub 开源，机器之心收录为 SOTA 开源框架</div></div>
           <div class="m"><div class="v num">10<small>+ 家</small></div><div class="k">新浪、腾讯、CSDN、阿里云开发者社区等专题报道</div></div>
           <div class="m"><div class="v num">千万<small>级</small></div><div class="k">商业版累计订单规模</div></div>
@@ -628,7 +681,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <!-- Telos -->
     <article class="proj" id="telos">
       <div class="ph rv">
-        <div class="meta"><div class="no">02</div><div class="cat">Agent Runtime · Inference</div></div>
+        <div class="meta"><div class="no">02</div><div class="cat">Agent 推理基础设施</div></div>
         <div>
           <h3>Telos<small>Agent-Native 推理基础设施</small></h3>
           <p class="thesis">缓存命中不该靠运气，<br>而应是 Prompt 的结构性属性。</p>
@@ -650,7 +703,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
             <li><div><b>补齐昇腾 Agent 运行时层</b><span>Application → Telos → MindIE → CANN → Ascend，新增 MindIE 适配层，面向 DeepSeek V4 量产推理。</span></div></li>
           </ol>
           <div class="fig">
-            <div class="cap-t"><span>Stable Prefix Protocol</span><span>append-only →</span></div>
+            <div class="cap-t"><span>稳定前缀协议</span><span>只追加，不改写</span></div>
             <div class="band"><div class="pin">PIN</div><div class="fold">FOLD</div><div class="drop">DROP</div></div>
             <div class="band-legend">
               <div><b>永久钉住</b>工具定义、系统提示、当前问题</div>
@@ -660,7 +713,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           </div>
         </div>
         <div class="metrics rv">
-          <div class="t">Measured</div>
+          <div class="t">实测</div>
           <div class="m"><div class="v num ac">−92.3<small>%</small></div><div class="k">真实 6 轮会话计费成本<br>$0.3623 → $0.0281；千会话 $362 → $26</div></div>
           <div class="m"><div class="v num">−40.5<small>%</small></div><div class="k">SWE-bench Verified 端到端成本<br>计费输入 Token −52.8%，缓存占比 +11.9pp</div></div>
           <div class="m"><div class="v num">45.5<small>% vs 42.4%</small></div><div class="k">任务解决率无回退——省钱不以能力为代价</div></div>
@@ -672,7 +725,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <!-- CostRAG -->
     <article class="proj" id="costrag">
       <div class="ph rv">
-        <div class="meta"><div class="no">03</div><div class="cat">Research · CIKM 2026</div></div>
+        <div class="meta"><div class="no">03</div><div class="cat">研究 · CIKM 2026</div></div>
         <div>
           <h3>CostRAG<small>成本感知的长程 RAG 推理</small></h3>
           <p class="thesis">一个阶段只用了 15% 的 Token，<br>却花掉了 90% 的钱。</p>
@@ -694,7 +747,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           </ol>
         </div>
         <div class="metrics rv">
-          <div class="t">LoCoMo · 1,986 queries</div>
+          <div class="t">LoCoMo 基准 · 1,986 条查询</div>
           <div class="m"><div class="v num ac">−45<small>%</small></div><div class="k">总美元成本 $2.90 → $1.59</div></div>
           <div class="m"><div class="v num">+6.5<small>F1</small></div><div class="k">0.252 → 0.317；LLM 评判准确率 +7.2 分</div></div>
           <div class="m"><div class="v num">−16<small>%</small></div><div class="k">端到端延迟 21.2s → 17.7s</div></div>
@@ -707,7 +760,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <!-- Video inference -->
     <article class="proj" id="video">
       <div class="ph rv">
-        <div class="meta"><div class="no">04</div><div class="cat">Inference · RSI · Product</div></div>
+        <div class="meta"><div class="no">04</div><div class="cat">视频推理加速 · 产品</div></div>
         <div>
           <h3>视频推理加速 × AgentV<small>330 亿参数视频模型 · 消费级显卡</small></h3>
           <p class="thesis">当生成比播放还快，<br>视频的瓶颈就不再是算力，而是想象力。</p>
@@ -754,7 +807,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           </div>
         </div>
         <div class="metrics rv">
-          <div class="t">Online · 8×RTX 5090</div>
+          <div class="t">线上 · 8×RTX 5090</div>
           <div class="m"><div class="v num ac">6.96<small>s</small></div><div class="k">服务端完整请求，线上中位数（2026.10）</div></div>
           <div class="m"><div class="v num">4.83<small>s</small></div><div class="k">720p 生成耗时，短于 5.17 秒成片时长（n = 152）</div></div>
           <div class="m"><div class="v num">~3<small>×</small></div><div class="k">快于同为 3 步的 SGLang 部署</div></div>
@@ -767,7 +820,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <!-- HEAT -->
     <article class="proj" id="heat">
       <div class="ph rv">
-        <div class="meta"><div class="no">05</div><div class="cat">Embodied AI · Robotics</div></div>
+        <div class="meta"><div class="no">05</div><div class="cat">具身智能 · 机器人</div></div>
         <div>
           <h3>HEAT<small>真实环境长程机器人规划</small></h3>
           <p class="thesis">仿真里多赢十个点不难；<br>难的是在真实工地，从 0% 做到 90%。</p>
@@ -811,7 +864,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           </div>
         </div>
         <div class="metrics rv">
-          <div class="t">Results</div>
+          <div class="t">结果</div>
           <div class="m"><div class="v num ac">90<small>%</small></div><div class="k">真实工地多房间涂装任务完成率（基线均为 0%）</div></div>
           <div class="m"><div class="v num">+34.7<small>pp</small></div><div class="k">VirtualHome 成功率较 LLM+P 提升；较 Lamma-P +11.5pp</div></div>
           <div class="m"><div class="v num">~18<small>%</small></div><div class="k">平均仅消耗 Lamma-P 约 18% 的 Token</div></div>
@@ -844,11 +897,11 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
     <div class="tob">
       <div class="tob-nav rv" role="tablist" aria-label="ToB 案例">
-        <button role="tab" aria-selected="true" aria-controls="tb-build" id="tbt-build"><span class="ind">Construction</span><span class="nm">施工进度计划大模型</span><span class="stt">生产上线 · 142 个项目</span></button>
-        <button role="tab" aria-selected="false" aria-controls="tb-med" id="tbt-med"><span class="ind">Healthcare Facility</span><span class="nm">质子中心运维智能体</span><span class="stt">现场运行 · 944 个测点</span></button>
-        <button role="tab" aria-selected="false" aria-controls="tb-sales" id="tbt-sales"><span class="ind">Industrial Robotics</span><span class="nm">多 Agent 智能销售平台</span><span class="stt">签约交付 · 6 个 Agent</span></button>
-        <button role="tab" aria-selected="false" aria-controls="tb-token" id="tbt-token"><span class="ind">Compute · Token</span><span class="nm">Token 工厂与算力运营</span><span class="stt">已上线 · 105P 国产算力</span></button>
-        <button role="tab" aria-selected="false" aria-controls="tb-log" id="tbt-log"><span class="ind">Logistics</span><span class="nm">跨境物流 AI 世界模型</span><span class="stt">方案 · 试点设计</span></button>
+        <button role="tab" aria-selected="true" aria-controls="tb-build" id="tbt-build"><span class="nm">施工进度计划大模型</span><span class="stt">生产上线 · 142 个项目</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tb-med" id="tbt-med"><span class="nm">质子中心运维智能体</span><span class="stt">现场运行 · 944 个测点</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tb-sales" id="tbt-sales"><span class="nm">多 Agent 智能销售平台</span><span class="stt">签约交付 · 6 个 Agent</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tb-token" id="tbt-token"><span class="nm">Token 工厂与算力运营</span><span class="stt">已上线 · 105P 国产算力</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tb-log" id="tbt-log"><span class="nm">跨境物流 AI 世界模型</span><span class="stt">方案 · 试点设计</span></button>
       </div>
 
       <div class="tob-panels rv">
@@ -856,7 +909,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <!-- 1. Construction -->
         <article class="tob-panel on" role="tabpanel" id="tb-build" aria-labelledby="tbt-build">
           <div class="tp-h">
-            <div class="sec">Construction · 施工计划管理</div>
+            <div class="sec">建筑 · 施工计划管理</div>
             <h3>施工进度计划大模型</h3>
             <p class="thesis">通用大模型写不出一份能指导施工的总进度计划：它不懂工序穿插，也算不出关键线路。</p>
             <div class="tp-meta"><span><b>客户</b>某特级建筑央企工程局</span><span><b>形态</b>嵌入智慧工地平台 · 专有云</span><span class="live">2025.07 生产环境上线</span></div>
@@ -908,7 +961,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <!-- 2. Healthcare -->
         <article class="tob-panel" role="tabpanel" id="tb-med" aria-labelledby="tbt-med">
           <div class="tp-h">
-            <div class="sec">Healthcare Facility · 关键设施运维</div>
+            <div class="sec">医疗设施 · 关键设施运维</div>
             <h3>质子治疗中心关键设施运维智能体</h3>
             <p class="thesis">现场从不缺告警；缺的是判断：这些信号是不是同一件事，该谁去办，办完了没有。</p>
             <div class="tp-meta"><span><b>客户</b>某质子治疗中心</span><span><b>形态</b>院内本地部署 · 只读接入</span><span class="live">2026.11 现场运行</span></div>
@@ -948,7 +1001,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
               <div>
                 <div class="dt"><span>一个真实事件的完整闭环</span><span>示例</span></div>
                 <div class="ev">
-                  <div class="ev-h"><span>EVENT · 主冷源</span><b>证据 4 / 4</b></div>
+                  <div class="ev-h"><span>运维事件 · 主冷源</span><b>证据 4 / 4</b></div>
                   <div class="ev-b">
                     <h5>主冷源供水泵前压力高</h5>
                     <ul><li>泵前 4.23 bar，越过 4 bar 阈值</li><li>泵后、混水泵压力同步升高</li><li>就地表读数 4.2 bar，与远传一致</li><li>历史 20 次填报，0 次误报</li></ul>
@@ -973,7 +1026,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <!-- 3. Sales platform -->
         <article class="tob-panel" role="tabpanel" id="tb-sales" aria-labelledby="tbt-sales">
           <div class="tp-h">
-            <div class="sec">Industrial Robotics · 销售智能化</div>
+            <div class="sec">工业机器人 · 销售智能化</div>
             <h3>防爆机器人多 Agent 智能销售平台</h3>
             <p class="thesis">防爆机器人不是标品。防爆等级选错了，后果是安全事故，而不是退货。</p>
             <div class="tp-meta"><span><b>客户</b>某防爆特种机器人企业</span><span><b>场景</b>石油 · 化工 · 电力 · 出海</span><span class="live">签约交付</span></div>
@@ -1024,7 +1077,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <!-- 4. Token factory -->
         <article class="tob-panel" role="tabpanel" id="tb-token" aria-labelledby="tbt-token">
           <div class="tp-h">
-            <div class="sec">Compute · Token Infrastructure</div>
+            <div class="sec">算力 · Token 基础设施</div>
             <h3>Token 工厂与国产算力运营</h3>
             <p class="thesis">算力方卖的是 GPU 时，客户要买的是“有效完成的任务”。两者之间的损耗，就是技术的价值所在。</p>
             <div class="tp-meta"><span><b>合作方</b>算力运营方 · A 股上市 IT 企业</span><span><b>算力</b>昇腾 910B / 910C</span><span class="live">平台已上线 · 战略合作已签约</span></div>
@@ -1088,7 +1141,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <!-- 5. Logistics -->
         <article class="tob-panel" role="tabpanel" id="tb-log" aria-labelledby="tbt-log">
           <div class="tp-h">
-            <div class="sec">Logistics · 跨境履约</div>
+            <div class="sec">物流 · 跨境履约</div>
             <h3>跨境物流 AI 世界模型</h3>
             <p class="thesis">一票货的真相散落在提单、邮件、码头网站和群消息里。AI 要做的第一件事不是决策，而是把这些事实对齐到同一批货上。</p>
             <div class="tp-meta"><span><b>客户</b>某跨境物流企业 · 美国端履约</span><span><b>范围</b>国内装柜 → 海外还柜，8 个环节</span><span>方案 · 试点设计</span></div>
