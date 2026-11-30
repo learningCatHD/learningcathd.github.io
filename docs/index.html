@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b111b">
+  <meta name="description" content="王政（Zheng Wang）的项目作品集。关注智能体系统、模型推理、机器人和工程研究。">
+  <meta property="og:title" content="王政 · 项目作品集">
+  <meta property="og:description" content="智能体系统、模型推理、机器人和工程研究。">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://learningcathd.github.io/">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./assets/site.js"></script>
+  <title>王政 · 项目作品集</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <header class="site-header" id="top">
+    <div class="container header-content">
+      <a class="wordmark" href="#top" aria-label="王政，返回顶部"><span aria-hidden="true">ZW</span><span>王政</span></a>
+      <nav aria-label="主导航">
+        <a href="#featured">代表项目</a>
+        <a href="#projects">项目索引</a>
+        <a href="#about">关于我</a>
+      </nav>
+      <a class="header-github" href="https://github.com/learningCatHD">GitHub</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-name">
+      <div class="hero-content">
+        <p class="eyebrow hero-kicker">AI 系统与工程作品集</p>
+        <h1 id="hero-name">王政 <span lang="en">Zheng Wang</span></h1>
+        <p class="hero-description">我做智能体系统、模型推理和机器人，把研究想法变成能运行、能评估的工程系统。</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#projects">浏览项目</a>
+          <a class="button-secondary" href="#about">关于我</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="./assets/silicon-wafer.webp" alt="" width="1200" height="800" fetchpriority="high">
+      </div>
+    </section>
+    <section class="section container" id="featured" aria-labelledby="featured-title">
+      <div class="section-heading"><h2 id="featured-title">代表项目</h2></div>
+      <div class="featured-grid">
+        <article class="feature feature-cooragent">
+          <div class="feature-graphic" aria-hidden="true">
+            <span class="graphic-caption">多智能体工作流</span>
+            <div class="graphic-flow"><span>任务</span><span>规划器</span><span>智能体</span></div>
+          </div>
+          <div class="feature-content">
+            <p class="eyebrow">智能体 <span class="separator">/</span> 端到端设计与交付</p>
+            <h3>Cooragent</h3>
+            <p>让用户用自然语言组装可复用的多智能体工作流。</p>
+            <a class="feature-link" href="./p/cooragent/" aria-label="查看 Cooragent 详情">查看详情</a>
+          </div>
+        </article>
+        <article class="feature feature-telos">
+          <div class="feature-graphic" aria-hidden="true">
+            <span class="graphic-caption">前缀复用</span>
+            <div class="graphic-flow"><span>固定</span><span>折叠</span><span>移除</span></div>
+          </div>
+          <div class="feature-content">
+            <p class="eyebrow">模型推理 <span class="separator">/</span> 推理系统与 SDK 开发</p>
+            <h3>TELOS</h3>
+            <p>用稳定前缀减少长会话里的重复计算。</p>
+            <a class="feature-link" href="./p/telos/" aria-label="查看 TELOS 详情">查看详情</a>
+          </div>
+        </article>
+        <article class="feature feature-heat">
+          <div class="feature-graphic" aria-hidden="true">
+            <span class="graphic-caption">三级规划</span>
+            <div class="graphic-flow"><span>全局路线</span><span>房间调度</span><span>施工动作</span></div>
+          </div>
+          <div class="feature-content">
+            <p class="eyebrow">机器人 <span class="separator">/</span> 合作项目 · 论文一作</p>
+            <h3>HEAT</h3>
+            <p>让抹灰机器人把房间级规划转化为现场施工动作。</p>
+            <a class="feature-link" href="./p/heat/" aria-label="查看 HEAT 详情">查看详情</a>
+          </div>
+        </article></div>
+    </section>
+    <section class="section container" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading"><h2 id="projects-title">项目索引</h2><p id="project-count" aria-live="polite">17 个项目</p></div>
+      <form id="project-filters" class="filters" role="search" hidden>
+        <div class="filter-buttons" role="group" aria-label="按领域筛选">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="agents" aria-pressed="false">智能体</button><button type="button" data-filter="inference" aria-pressed="false">模型推理</button><button type="button" data-filter="robotics" aria-pressed="false">机器人</button><button type="button" data-filter="research" aria-pressed="false">研究与工程</button><button type="button" data-filter="products" aria-pressed="false">应用工具</button>
+        </div>
+        <div class="search-field">
+          <label class="sr-only" for="project-search">搜索项目或技术</label>
+          <input id="project-search" type="search" placeholder="搜索项目或技术" autocomplete="off">
+        </div>
+      </form>
+      <div class="project-list">
+        <details class="project" id="project-cooragent" data-project data-category="agents" data-search="cooragent 让用户用自然语言组装可复用的多智能体工作流。 端到端设计与交付 智能体 多智能体 任务规划 工作流 agent factory 根据目标生成可编辑的智能体配置,自动选择工具并完善提示词。 agent workflow 由规划器挑选智能体、拆分任务和安排执行顺序,生成的工作流可保存并反复打磨。 为工作流提供创建、打磨和生产三个入口,让交互探索形成可复用的配置。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">Cooragent</span>
+              <span class="project-headline">让用户用自然语言组装可复用的多智能体工作流。</span>
+            </span>
+            <span class="project-category agents">智能体</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">端到端设计与交付</p>
+            <ul class="project-highlights"><li>Agent Factory 根据目标生成可编辑的智能体配置，自动选择工具并完善提示词。</li><li>Agent Workflow 由规划器挑选智能体、拆分任务和安排执行顺序，生成的工作流可保存并反复打磨。</li><li>为工作流提供创建、打磨和生产三个入口，让交互探索形成可复用的配置。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>多智能体</li><li>任务规划</li><li>工作流</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/LeapLabTHU/cooragent">官方 GitHub</a><a href="https://github.com/learningCatHD/learningCatHD#projects">贡献说明</a><a href="https://github.com/brainleap-ai/video-site">项目演示</a><a href="./p/cooragent/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-telos" data-project data-category="inference" data-search="telos 用稳定前缀减少长会话里的重复计算。 推理系统与 sdk 开发 模型推理 kv cache ascend agent 网关 昇腾推理侧结合多实例并行、pin / fold / drop 前缀治理协议和紧凑的工具接口,并与 mindie / cann 集成。 开放的 sdk 在 agent 与上游模型之间提供缓存感知的网关,也提供本地看板查看缓存命中和调用成本。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">TELOS</span>
+              <span class="project-headline">用稳定前缀减少长会话里的重复计算。</span>
+            </span>
+            <span class="project-category inference">模型推理</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">推理系统与 SDK 开发</p>
+            <ul class="project-highlights"><li>昇腾推理侧结合多实例并行、PIN / FOLD / DROP 前缀治理协议和紧凑的工具接口，并与 MindIE / CANN 集成。</li><li>开放的 SDK 在 Agent 与上游模型之间提供缓存感知的网关，也提供本地看板查看缓存命中和调用成本。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>KV Cache</li><li>Ascend</li><li>Agent 网关</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/eryflow/telos-sdk">公开 SDK</a><a href="https://github.com/learningCatHD/learningCatHD#projects">昇腾推理介绍</a><a href="./p/telos/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-heat" data-project data-category="robotics" data-search="heat 让抹灰机器人把房间级规划转化为现场施工动作。 合作项目 · 论文一作 机器人 分层规划 施工机器人 sim-to-real 与合作团队构建三级规划:全局路线、跨房间任务调度和房间内执行。 把语言模型规划与强化学习、视觉感知和符号约束结合,连接 virtualhome 仿真评估与现场验证。 据公开项目介绍,抹灰机器人的现场任务完成率为 90%。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">HEAT</span>
+              <span class="project-headline">让抹灰机器人把房间级规划转化为现场施工动作。</span>
+            </span>
+            <span class="project-category robotics">机器人</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">合作项目 · 论文一作</p>
+            <ul class="project-highlights"><li>与合作团队构建三级规划：全局路线、跨房间任务调度和房间内执行。</li><li>把语言模型规划与强化学习、视觉感知和符号约束结合，连接 VirtualHome 仿真评估与现场验证。</li><li>据公开项目介绍，抹灰机器人的现场任务完成率为 90%。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>分层规划</li><li>施工机器人</li><li>Sim-to-Real</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD#projects">公开项目介绍</a><a href="./p/heat/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-gapnil" data-project data-category="inference" data-search="gapnil 在消费级显卡上运行大规模视频模型。 项目展示与发布 模型推理 视频推理 rtx 5090 推理基准 团队用 8 张无 nvlink 的 rtx 5090 运行 330 亿参数的视频生成模型。 按公开测试记录,720p(1280 × 720)的 5.17 秒视频生成耗时为 4.83 秒(样本量 152,2026 年 9–10 月)。 团队用数值对齐、画质和稳定性验收智能体提出的优化,再比较推理性能。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">Gapnil</span>
+              <span class="project-headline">在消费级显卡上运行大规模视频模型。</span>
+            </span>
+            <span class="project-category inference">模型推理</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">项目展示与发布</p>
+            <ul class="project-highlights"><li>团队用 8 张无 NVLink 的 RTX 5090 运行 330 亿参数的视频生成模型。</li><li>按公开测试记录，720p（1280 × 720）的 5.17 秒视频生成耗时为 4.83 秒（样本量 152，2026 年 9–10 月）。</li><li>团队用数值对齐、画质和稳定性验收智能体提出的优化，再比较推理性能。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>视频推理</li><li>RTX 5090</li><li>推理基准</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/gapnil-ai/io">公开基准与架构</a><a href="https://gapnil-ai.github.io/io/">项目展示</a><a href="./p/gapnil/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-tokenfly" data-project data-category="inference" data-search="tokenfly 把文本、图像与视频模型集中到同一个开发者门户。 模型服务与开发者门户 模型推理 模型服务 api 开发者工具 参与模型服务的 api 与门户开发,覆盖文本和图像 api,以及独立的视频生成接口。 门户把接口说明、密钥管理和在线试用串成开发者可直接操作的流程。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">TokenFly</span>
+              <span class="project-headline">把文本、图像与视频模型集中到同一个开发者门户。</span>
+            </span>
+            <span class="project-category inference">模型推理</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">模型服务与开发者门户</p>
+            <ul class="project-highlights"><li>参与模型服务的 API 与门户开发，覆盖文本和图像 API，以及独立的视频生成接口。</li><li>门户把接口说明、密钥管理和在线试用串成开发者可直接操作的流程。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>模型服务</li><li>API</li><li>开发者工具</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://tokenfly.pro/">产品站点</a><a href="https://tokenfly.pro/docs">API 文档</a><a href="./p/tokenfly/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-agentv" data-project data-category="products" data-search="agentv 把机位、焦距和相机路径变成可操作的视频生成参数。 项目展示与发布 应用工具 视频生成 3d 预演 镜头规划 演示用对话搭建三维空间,在其中设置摄像机位置、视场角和路径,再生成视频画面。 团队通过可视化的空间布局串起分镜设计与模型输出。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">AgentV</span>
+              <span class="project-headline">把机位、焦距和相机路径变成可操作的视频生成参数。</span>
+            </span>
+            <span class="project-category products">应用工具</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">项目展示与发布</p>
+            <ul class="project-highlights"><li>演示用对话搭建三维空间，在其中设置摄像机位置、视场角和路径，再生成视频画面。</li><li>团队通过可视化的空间布局串起分镜设计与模型输出。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>视频生成</li><li>3D 预演</li><li>镜头规划</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://gapnil-ai.github.io/io/">演示与资料</a><a href="https://github.com/gapnil-ai/io">公开说明</a><a href="./p/agentv/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-costrag" data-project data-category="research" data-search="costrag 用便宜的现成信号判断何时停止,并按需生成文档元数据。 研究一作 研究与工程 rag 提前终止 评估 score-gated termination 利用检索阶段的已有分数,判断是否跳过后续的规划模型调用。 access-driven materialization 把文档元数据生成延后到实际检索访问时,并按每个解决的查询记录美元成本。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">CostRAG</span>
+              <span class="project-headline">用便宜的现成信号判断何时停止，并按需生成文档元数据。</span>
+            </span>
+            <span class="project-category research">研究与工程</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">研究一作</p>
+            <ul class="project-highlights"><li>Score-Gated Termination 利用检索阶段的已有分数，判断是否跳过后续的规划模型调用。</li><li>Access-Driven Materialization 把文档元数据生成延后到实际检索访问时，并按每个解决的查询记录美元成本。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>RAG</li><li>提前终止</li><li>评估</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/telos-pro/costrag">公开研究仓库</a><a href="https://github.com/learningCatHD/learningCatHD#selected-publications">作者简介</a><a href="./p/costrag/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-curiocut" data-project data-category="products" data-search="curiocut 把订阅频道的新视频转成带时间戳的摘要和双语片段。 个人开源项目 应用工具 mcp youtube ffmpeg 按个人兴趣评估新上传内容,将摘要和推荐片段定位到原视频时间点。 用 ffmpeg 烧录中英字幕,提供 dashboard、cli 和标准 mcp 接口调用同一流程。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">CurioCut</span>
+              <span class="project-headline">把订阅频道的新视频转成带时间戳的摘要和双语片段。</span>
+            </span>
+            <span class="project-category products">应用工具</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">个人开源项目</p>
+            <ul class="project-highlights"><li>按个人兴趣评估新上传内容，将摘要和推荐片段定位到原视频时间点。</li><li>用 FFmpeg 烧录中英字幕，提供 Dashboard、CLI 和标准 MCP 接口调用同一流程。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>MCP</li><li>YouTube</li><li>FFmpeg</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/CurioCut">GitHub</a><a href="./p/curiocut/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-clarity" data-project data-category="products" data-search="clarity finance 用可保存的任务计划和研究记录组织金融分析智能体。 开发与迭代 应用工具 claude skills 多智能体 分析工作流 公开框架基于 claude skills,通过计划、发现和进度文件协调多个专业子智能体。 文件化的中间产物让跨会话的分析任务可以继续执行和回查。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">Clarity Finance</span>
+              <span class="project-headline">用可保存的任务计划和研究记录组织金融分析智能体。</span>
+            </span>
+            <span class="project-category products">应用工具</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">开发与迭代</p>
+            <ul class="project-highlights"><li>公开框架基于 Claude Skills，通过计划、发现和进度文件协调多个专业子智能体。</li><li>文件化的中间产物让跨会话的分析任务可以继续执行和回查。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>Claude Skills</li><li>多智能体</li><li>分析工作流</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/cooragent/ClarityFinance">公开框架</a><a href="./p/clarity/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-cardiac-ultrasound" data-project data-category="robotics" data-search="自主心脏超声机器人 把超声感知、扫查决策和机器人控制接成闭环。 合作项目 · 工程团队负责人 机器人 超声感知 闭环控制 医疗机器人 系统结合超声图像感知与机器人控制,使后续扫查动作可以参考当前观测结果。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">自主心脏超声机器人</span>
+              <span class="project-headline">把超声感知、扫查决策和机器人控制接成闭环。</span>
+            </span>
+            <span class="project-category robotics">机器人</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">合作项目 · 工程团队负责人</p>
+            <ul class="project-highlights"><li>系统结合超声图像感知与机器人控制，使后续扫查动作可以参考当前观测结果。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>超声感知</li><li>闭环控制</li><li>医疗机器人</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD#projects">公开项目介绍</a><a href="https://github.com/learningCatHD/learningCatHD/blob/main/README_zh.md">公开任职记录</a><a href="./p/cardiac-ultrasound/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-wireline-telemetry" data-project data-category="research" data-search="井下缆线高速遥测 用频域均衡处理长井下缆线的通信信道失真。 会议论文一作 研究与工程 信号处理 频域均衡 imccc 2015 针对测井遥测中的频率与相位偏移设计频域通信方案,改善长距离有线遥测的可靠性。 完成 ofdm 井下传输方案的理论设计与样机实现。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">井下缆线高速遥测</span>
+              <span class="project-headline">用频域均衡处理长井下缆线的通信信道失真。</span>
+            </span>
+            <span class="project-category research">研究与工程</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">会议论文一作</p>
+            <ul class="project-highlights"><li>针对测井遥测中的频率与相位偏移设计频域通信方案，改善长距离有线遥测的可靠性。</li><li>完成 OFDM 井下传输方案的理论设计与样机实现。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>信号处理</li><li>频域均衡</li><li>IMCCC 2015</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://doi.org/10.1109/IMCCC.2015.301">论文 DOI</a><a href="https://github.com/learningCatHD/learningCatHD/blob/main/README_zh.md">样机项目说明</a><a href="./p/wireline-telemetry/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-pipeline-detection" data-project data-category="research" data-search="油田地下管线检测 研究垂直磁场及其解析信号在埋地管线定位中的适用性。 期刊论文合著 研究与工程 磁法探测 信号处理 jge 2015 利用管线引起的磁场异常分析检测条件,将磁测读数与管线位置解释联系起来。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">油田地下管线检测</span>
+              <span class="project-headline">研究垂直磁场及其解析信号在埋地管线定位中的适用性。</span>
+            </span>
+            <span class="project-category research">研究与工程</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">期刊论文合著</p>
+            <ul class="project-highlights"><li>利用管线引起的磁场异常分析检测条件，将磁测读数与管线位置解释联系起来。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>磁法探测</li><li>信号处理</li><li>JGE 2015</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://academic.oup.com/jge/article/12/3/340/5110774">期刊论文</a><a href="./p/pipeline-detection/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-plato" data-project data-category="products" data-search="plato 围绕主动思考设计在线教育体验。 创业团队项目 应用工具 在线教育 学习工具 在零隙智能期间参与构建 plato,把主动思考作为在线教育平台的产品方向。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">Plato</span>
+              <span class="project-headline">围绕主动思考设计在线教育体验。</span>
+            </span>
+            <span class="project-category products">应用工具</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">创业团队项目</p>
+            <ul class="project-highlights"><li>在零隙智能期间参与构建 Plato，把主动思考作为在线教育平台的产品方向。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>在线教育</li><li>学习工具</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD/blob/main/README_zh.md">公开项目介绍</a><a href="./p/plato/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-iqiyi-cloud" data-project data-category="research" data-search="爱奇艺 vm 云平台 从零搭建面向在线服务的虚拟机云平台。 云平台负责人 研究与工程 虚拟机 云平台 资源调度 公开履历记录平台服务规模超过 10 万台虚拟机。 同期公开两项本人署名的专利申请:用监控指标预测资源调度概率,以及按监测任务提取特征、检测异常。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">爱奇艺 VM 云平台</span>
+              <span class="project-headline">从零搭建面向在线服务的虚拟机云平台。</span>
+            </span>
+            <span class="project-category research">研究与工程</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">云平台负责人</p>
+            <ul class="project-highlights"><li>公开履历记录平台服务规模超过 10 万台虚拟机。</li><li>同期公开两项本人署名的专利申请：用监控指标预测资源调度概率，以及按监测任务提取特征、检测异常。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>虚拟机</li><li>云平台</li><li>资源调度</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD/blob/main/README_zh.md">公开履历</a><a href="https://patents.google.com/patent/CN112667398A/zh">资源调度专利</a><a href="https://patents.google.com/patent/CN111309539A/zh">异常监测专利</a><a href="./p/iqiyi-cloud/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-xiaohongshu-serving" data-project data-category="inference" data-search="小红书算法工程平台 组建算法工程团队,建设在线推理基础设施。 算法工程负责人 模型推理 在线推理 排序系统 工程团队 从零搭建算法工程团队,开展面向在线业务的推理与排序系统工程。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">小红书算法工程平台</span>
+              <span class="project-headline">组建算法工程团队，建设在线推理基础设施。</span>
+            </span>
+            <span class="project-category inference">模型推理</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">算法工程负责人</p>
+            <ul class="project-highlights"><li>从零搭建算法工程团队，开展面向在线业务的推理与排序系统工程。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>在线推理</li><li>排序系统</li><li>工程团队</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD/blob/main/README_zh.md">公开履历</a><a href="./p/xiaohongshu-serving/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-h3c-networking" data-project data-category="research" data-search="新华三内核网络虚拟化 承担内核层的网络虚拟化工程工作。 核心网络工程师 研究与工程 网络虚拟化 系统工程 从零搭建 cr19x 系列核心路由器虚拟控制平台,并为企业路由器开发 vxlan 协议能力。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">新华三内核网络虚拟化</span>
+              <span class="project-headline">承担内核层的网络虚拟化工程工作。</span>
+            </span>
+            <span class="project-category research">研究与工程</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">核心网络工程师</p>
+            <ul class="project-highlights"><li>从零搭建 CR19x 系列核心路由器虚拟控制平台，并为企业路由器开发 VXLAN 协议能力。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>网络虚拟化</li><li>系统工程</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD#industry-track-condensed">公开履历</a><a href="https://github.com/learningCatHD/learningCatHD/blob/main/README_zh.md">公开项目履历</a><a href="./p/h3c-networking/">项目页</a></div>
+          </div>
+        </details>
+        <details class="project" id="project-heterogeneous-edge-cloud" data-project data-category="research" data-search="异构边云计算 在异构计算环境下开展边缘与云计算工程。 工程经历 研究与工程 边缘计算 异构算力 云基础设施 工程经历由云平台、在线服务延伸到边缘侧与云侧的异构计算系统。">
+          <summary>
+            <span class="project-main">
+              <span class="project-name" role="heading" aria-level="3">异构边云计算</span>
+              <span class="project-headline">在异构计算环境下开展边缘与云计算工程。</span>
+            </span>
+            <span class="project-category research">研究与工程</span>
+            <span class="project-expand" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <p class="project-role">工程经历</p>
+            <ul class="project-highlights"><li>工程经历由云平台、在线服务延伸到边缘侧与云侧的异构计算系统。</li></ul>
+            <ul class="project-tags" aria-label="相关技术"><li>边缘计算</li><li>异构算力</li><li>云基础设施</li></ul>
+            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD#industry-track-condensed">公开履历</a><a href="./p/heterogeneous-edge-cloud/">项目页</a></div>
+          </div>
+        </details></div>
+      <p class="catalogue-note">收录有公开资料、可说明个人参与的项目。资料核对于 <time datetime="2026-11-30">2026 年 11 月 30 日</time>。</p>
+      <p id="no-results" class="no-results" hidden>没有找到符合条件的项目。试试其他关键词或选择“全部”。</p>
+    </section>
+    <section class="section container about" id="about" aria-labelledby="about-title">
+      <div>
+        <div class="section-heading"><h2 id="about-title">关于我</h2></div>
+        <p>我在清华大学自动化系和 LEAP Lab 开展过智能体、推理系统与机器人研究。此前做过内核网络虚拟化、云平台、在线推理与排序系统，以及异构边云计算。</p>
+        <a href="https://github.com/learningCatHD/learningCatHD#about">公开个人简介</a>
+      </div>
+      <ul class="experience" aria-label="工程经历">
+        <li><strong>H3C</strong><span>内核级网络虚拟化</span></li>
+        <li><strong>爱奇艺</strong><span>云平台基础设施</span></li>
+        <li><strong>小红书</strong><span>在线服务与排序基础设施</span></li>
+        <li><strong>航天九院</strong><span>异构边缘与云计算</span></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <span>王政 <span class="separator">/</span> Zheng Wang</span>
+      <a href="#top">返回顶部</a>
+      <a href="https://github.com/learningCatHD">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
