@@ -217,6 +217,21 @@ a:hover { color: #e1ebff; }
 .source-links { display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; font-size: .9rem; }
 .no-results { margin: 1.25rem 0; color: var(--muted); }
 
+.honors-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(1.5rem, 5vw, 3.8rem); }
+.honors-group h3 { margin: 0 0 .8rem; color: var(--muted); font-size: .9rem; font-weight: 620; }
+.honors-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.honors-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .7rem;
+  padding: .82rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.honors-list strong { font-weight: 640; }
+.honors-list p { margin: .18rem 0 0; color: var(--muted); font-size: .89rem; }
+.honor-result { flex-shrink: 0; color: var(--blue); font-size: .88rem; font-weight: 620; }
+
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 .about p { color: var(--muted); max-width: 28rem; margin: 0 0 1.15rem; }
 .about a { font-size: .9rem; }
@@ -244,15 +259,15 @@ a:hover { color: #e1ebff; }
   .header-content { min-height: 3.75rem; gap: .6rem; }
   .wordmark { gap: .35rem; }
   .wordmark span:last-child { display: none; }
-  .header-content nav { gap: clamp(.38rem, 2vw, 1rem); }
-  .header-content nav a, .header-github { font-size: .82rem; }
+  .header-content nav { flex-wrap: wrap; justify-content: center; column-gap: clamp(.36rem, 2vw, 1rem); row-gap: .18rem; }
+  .header-content nav a, .header-github { font-size: .8rem; white-space: nowrap; }
   .hero { display: block; min-height: auto; }
   .hero-content { position: relative; padding-block: 2.8rem 0; }
   .hero h1 { font-size: clamp(4.25rem, 16vw, 6rem); }
   .hero-description { margin: 1rem 0 1.3rem; }
   .hero-visual { min-height: 0; aspect-ratio: 1.65; margin: .25rem 0 .25rem; }
   .section { padding-block: 1.85rem 2.3rem; }
-  .featured-grid, .about { grid-template-columns: minmax(0, 1fr); }
+  .featured-grid, .honors-grid, .about { grid-template-columns: minmax(0, 1fr); }
   .featured-grid { gap: .8rem; }
   .feature-graphic { min-height: 6.6rem; padding: .65rem .8rem .76rem; }
   .feature-content { padding: .85rem; }
