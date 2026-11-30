@@ -472,51 +472,180 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .hl b{color:var(--ink-2);font-weight:500}
 .ev-h{font-size:12px}
 .steps li span{font-size:12px}
+
+/* ===== two-column shell (sidebar + content) ===== */
+.shell{max-width:1320px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:minmax(300px,38%) 1fr;gap:72px}
+.side-col{position:relative}
+.side-in{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:88px 0 40px}
+.who{font-family:var(--serif);font-weight:900;font-size:clamp(40px,4.2vw,56px);line-height:1.05;letter-spacing:.02em}
+.who-en{font-size:15px;color:var(--muted);margin-top:8px}
+.who-role{font-size:15px;color:var(--ink);margin-top:22px;line-height:1.7;font-weight:500}
+.who-line{font-family:var(--serif);font-size:17px;line-height:1.75;color:var(--ink-2);margin-top:16px;max-width:19em}
+.who-line em{font-style:normal;color:var(--accent)}
+.side-nav{display:grid;gap:2px;margin-top:52px;justify-items:start}
+.side-nav a{display:flex;align-items:center;gap:14px;padding:7px 0;font-size:14px;color:var(--muted);transition:color .2s}
+.side-nav a i{display:block;width:28px;height:1px;background:var(--muted);transition:width .25s,background .25s}
+.side-nav a:hover,.side-nav a.on{color:var(--ink)}
+.side-nav a:hover i,.side-nav a.on i{width:60px;background:var(--ink)}
+.side-bot{display:flex;align-items:center;gap:20px;font-size:13.5px;color:var(--ink-2);flex-wrap:wrap}
+.side-bot a:hover{color:var(--accent)}
+.side-bot .tbtn{margin-left:auto}
+
+.main-col{min-width:0;padding:72px 0 0}
+.main-col .wrap{max-width:none;padding:0}
+.main-col section{padding-top:96px}
+.main-col section:first-child{padding-top:16px}
+.main-col .sh{grid-template-columns:1fr;gap:6px;margin-bottom:28px}
+.main-col .sh .idx{font-size:13px;color:var(--muted);padding:0;letter-spacing:.02em}
+.main-col .sh .idx b{display:none}
+.main-col .sh h2{font-size:clamp(22px,2.1vw,28px);line-height:1.4}
+.main-col .sh p{font-size:15.5px;margin-top:10px}
+
+#about .lead{font-size:16.5px;color:var(--ink-2);line-height:1.85}
+#about .lead b{color:var(--ink);font-weight:600}
+#about .creds{border:0;padding:0;margin:26px 0 34px;display:grid;gap:8px;font-size:14px}
+#about .creds div{display:grid;grid-template-columns:56px 1fr;gap:12px}
+#about .creds dt{color:var(--muted)}
+#about .creds a{border-bottom:1px solid var(--rule)}
+.main-col .stats{grid-template-columns:repeat(3,1fr)}
+.main-col .stat{padding:20px 14px 18px 0!important;border-right:1px solid var(--rule-2)!important;border-top:0}
+.main-col .stat:nth-child(3n){border-right:0!important}
+.main-col .stat:nth-child(3n+2),.main-col .stat:nth-child(3n){padding-left:16px!important}
+.main-col .stat:nth-child(n+4){border-top:1px solid var(--rule-2)}
+.main-col .stat .v{font-size:30px}
+
+.main-col .traj{grid-template-columns:1fr;gap:28px}
+.main-col .edu{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:22px 24px}
+.main-col .edu h4{grid-column:1/-1}
+.main-col .edu .e{border-top:0;padding:0}
+.main-col .edu .quote{grid-column:1/-1}
+.main-col .layer{grid-template-columns:96px 1fr;gap:20px;padding:20px 0}
+.main-col .layer h3{font-size:16.5px}
+.main-col .layer p{font-size:14.5px}
+
+.main-col .caps{grid-template-columns:1fr 1fr}
+.main-col .cap{padding:24px 22px 26px 0!important;border-right:1px solid var(--rule)!important}
+.main-col .cap:nth-child(2n){border-right:0!important;padding-left:22px!important}
+.main-col .cap:nth-child(n+3){border-top:1px solid var(--rule)}
+.main-col .cap h3{font-size:19px;margin:8px 0 8px}
+.main-col .cap ul{display:none}
+
+.main-col .proj{padding:36px 0 44px}
+.main-col .ph h3{font-size:30px}
+.main-col .pb{grid-template-columns:1fr;gap:24px;margin-top:24px}
+.main-col .metrics{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:20px 22px 16px}
+.main-col .metrics .t,.main-col .metrics .foot{grid-column:1/-1}
+.main-col .m{padding:12px 0}
+.main-col .m:nth-of-type(-n+3){border-top:0}
+.main-col .m .v{font-size:27px}
+
+.main-col .method{grid-template-columns:1fr;border-bottom:0;margin-bottom:36px}
+.main-col .method div{display:grid;grid-template-columns:30px 76px 1fr;align-items:baseline;gap:8px;padding:11px 0!important;border:0!important;border-bottom:1px solid var(--rule-2)!important}
+.main-col .method b{margin:0;font-size:15px}
+.main-col .tob{grid-template-columns:1fr;gap:26px}
+.main-col .tob-nav{position:static;display:flex;flex-wrap:wrap;border-top:0;border-bottom:1px solid var(--rule)}
+.main-col .tob-nav button{border:0;border-bottom:2px solid transparent;padding:10px 14px 10px 0;margin-right:18px;background:none!important}
+.main-col .tob-nav button[aria-selected="true"]{border-bottom-color:var(--accent)}
+.main-col .tob-nav .stt{display:none}
+.main-col .tob-nav .nm{font-size:14px;margin:0;color:var(--muted)}
+.main-col .tob-nav button[aria-selected="true"] .nm{color:var(--ink)}
+.main-col .tp-h h3{font-size:26px}
+.main-col .tp-cols{grid-template-columns:1fr;gap:28px}
+.main-col .kpis{grid-template-columns:1fr 1fr}
+.main-col .kpis.six{grid-template-columns:repeat(3,1fr)}
+.main-col .kpis .kpi{border-right:1px solid var(--rule-2)}
+.main-col .kpis:not(.six) .kpi:nth-child(2n){border-right:0}
+.main-col .kpis:not(.six) .kpi:nth-child(n+3){border-top:1px solid var(--rule-2)}
+.main-col .demo-2{grid-template-columns:1fr}
+.main-col .gates{grid-template-columns:repeat(2,1fr)}
+
+.main-col .pubs{grid-template-columns:1fr;gap:28px}
+.main-col .honors{grid-template-columns:repeat(4,1fr);gap:14px}
+.main-col .aw .lv{font-size:18px}
+.main-col .aw .nm{font-size:13px}
+.main-col .hlist{grid-template-columns:1fr}
+.main-col .hl:nth-child(n){padding:14px 0;border-left:0}
+.main-col .press{grid-template-columns:1fr 1fr}
+.main-col .pr{padding:20px 18px 20px 0!important;border-right:1px solid var(--rule-2)!important}
+.main-col .pr:nth-child(2n){border-right:0!important;padding-left:18px!important}
+.main-col .pr:nth-child(n+3){border-top:1px solid var(--rule-2)}
+
+.main-col footer{background:none;color:var(--ink);margin-top:120px;padding:40px 0 48px;border-top:1px solid var(--rule)}
+.main-col footer h2{font-size:20px;font-weight:700;max-width:none;line-height:1.6}
+.main-col footer .fine{margin-top:20px;padding-top:0;border-top:0;color:var(--muted)}
+
+@media (max-width:1100px){
+  .shell{display:block;padding:0 32px}
+  .side-in{position:static;height:auto;padding:56px 0 8px}
+  .side-nav{display:none}
+  .side-bot{margin-top:22px}
+  .side-bot .tbtn{margin-left:0}
+  .main-col{padding-top:24px}
+}
+@media (max-width:640px){
+  .shell{padding:0 16px}
+  .main-col .stats{grid-template-columns:1fr 1fr}
+  .main-col .stat:nth-child(n){padding:16px 12px 16px 0!important;border-right:1px solid var(--rule-2)!important;border-top:1px solid var(--rule-2)}
+  .main-col .stat:nth-child(2n){border-right:0!important;padding-left:14px!important}
+  .main-col .stat:nth-child(-n+2){border-top:0}
+  .main-col .stat .v{font-size:26px}
+  .main-col .caps{grid-template-columns:1fr}
+  .main-col .cap:nth-child(n){border-right:0!important;padding:22px 0!important;border-top:1px solid var(--rule)}
+  .main-col .cap:first-child{border-top:0}
+  .main-col .edu{grid-template-columns:1fr;gap:16px}
+  .main-col .layer{grid-template-columns:1fr;gap:4px}
+  .main-col .honors{grid-template-columns:1fr 1fr}
+  .main-col .kpis.six{grid-template-columns:1fr 1fr}
+  .main-col .press{grid-template-columns:1fr}
+  .main-col .pr:nth-child(n){border-right:0!important;padding:18px 0!important;border-top:1px solid var(--rule-2)}
+  .main-col .pr:first-child{border-top:0}
+  .main-col .method div{grid-template-columns:26px 1fr}
+  .main-col .method div span{grid-column:2}
+  .main-col .tob-nav{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px}
+  .main-col .tob-nav button{flex:none}
+}
 </style>
 </head>
 <body class="no-js">
 
-<nav class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top"><b>王政</b><span>Zheng Wang</span></a>
-    <ul>
-      <li><a href="#path">主线</a></li>
-      <li><a href="#skills">能力</a></li>
-      <li><a href="#work">代表项目</a></li>
-      <li><a href="#tob">ToB 服务</a></li>
-      <li><a href="#papers">论文专利</a></li>
-      <li><a href="#honors">荣誉</a></li>
-    </ul>
-    <button class="tbtn" id="theme" aria-label="切换深浅色">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="eyebrow">智能体 · 推理基础设施 · 具身智能 · 大规模系统</div>
-    <h1 class="rv">把前沿 AI 研究，<br><span class="nb">做成<em>跑得动、算得清、落得了地</em></span><br>的系统。</h1>
-    <div class="hero-grid">
-      <div class="rv">
-        <p class="lead">我是王政，<b>零隙智能（SeamLess AI）创始人 / CEO</b>，清华大学自动化系 <b>LEAP Lab 科研成果转化负责人</b>。过去十年，我从 Linux 内核与网络虚拟化做起，经历十万台虚拟机的云平台、亿级请求的在线推理，一路做到今天的多智能体框架与 Agent 推理基础设施。</p>
-        <div class="cta">
-          <a class="btn solid" href="#work">看代表项目 →</a>
-          <a class="btn" href="https://github.com/learningCatHD" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-      <dl class="creds rv">
-        <div><dt>现任</dt><dd>零隙智能 创始人 / CEO</dd></div>
-        <div><dt>学术</dt><dd>清华自动化系双硕士，师从黄高教授<br>LEAP Lab 科研成果转化负责人</dd></div>
-        <div><dt>论文</dt><dd>CIKM 2026 第一作者 · CostRAG</dd></div>
-        <div><dt>开源</dt><dd><a href="https://github.com/LeapLabTHU/cooragent" target="_blank" rel="noopener">Cooragent</a> · 1.7k+ Star</dd></div>
-        <div><dt>此前</dt><dd>航天九院 · 小红书 · 爱奇艺 · 新华三</dd></div>
-      </dl>
+<div class="shell">
+<aside class="side-col">
+  <div class="side-in">
+    <div class="side-top">
+      <h1 class="who"><a href="#about">王政</a></h1>
+      <div class="who-en">Zheng Wang</div>
+      <p class="who-role">零隙智能 创始人 / CEO<br>清华大学自动化系 LEAP Lab 科研成果转化负责人</p>
+      <p class="who-line">把前沿 AI 研究，做成<em>跑得动、算得清、落得了地</em>的系统。</p>
+      <nav class="side-nav" aria-label="页面导航">
+        <a href="#about"><i></i>关于</a>
+        <a href="#path"><i></i>技术主线</a>
+        <a href="#skills"><i></i>技术能力</a>
+        <a href="#work"><i></i>代表项目</a>
+        <a href="#tob"><i></i>ToB 服务</a>
+        <a href="#papers"><i></i>论文专利</a>
+        <a href="#honors"><i></i>荣誉媒体</a>
+      </nav>
+    </div>
+    <div class="side-bot">
+      <a href="https://github.com/learningCatHD" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/LeapLabTHU/cooragent" target="_blank" rel="noopener">Cooragent</a>
+      <a href="https://www.leaplab.ai/" target="_blank" rel="noopener">LEAP Lab</a>
+      <button class="tbtn" id="theme" aria-label="切换深浅色"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
   </div>
-</header>
+</aside>
 
-<div class="wrap">
+<main class="main-col">
+<section id="about">
+  <div class="wrap">
+    <div class="sh"><div class="idx">关于</div></div>
+    <p class="lead">我是王政，<b>零隙智能（SeamLess AI）创始人 / CEO</b>，清华大学自动化系 <b>LEAP Lab 科研成果转化负责人</b>。过去十年，我从 Linux 内核与网络虚拟化做起，经历十万台虚拟机的云平台、亿级请求的在线推理，一路做到今天的多智能体框架与 Agent 推理基础设施。</p>
+    <dl class="creds">
+      <div><dt>学术</dt><dd>清华自动化系双硕士，师从黄高教授</dd></div>
+      <div><dt>论文</dt><dd>CIKM 2026 第一作者 · CostRAG</dd></div>
+      <div><dt>开源</dt><dd><a href="https://github.com/LeapLabTHU/cooragent" target="_blank" rel="noopener">Cooragent</a> · 1.7k+ Star</dd></div>
+      <div><dt>此前</dt><dd>航天九院 · 小红书 · 爱奇艺 · 新华三</dd></div>
+    </dl>
   <div class="stats rv">
     <div class="stat"><div class="v num">−92.3<small>%</small></div><div class="k">真实 6 轮 Agent 会话计费成本</div><div class="s">Telos · $0.362→$0.028</div></div>
     <div class="stat"><div class="v num">~300<small>×</small></div><div class="k">330 亿参数视频模型端到端加速</div><div class="s">883.7s→3.0s · 实验</div></div>
@@ -525,13 +654,15 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <div class="stat"><div class="v num">亿级</div><div class="k">日均在线请求的商业化算法服务</div><div class="s">小红书 · 延迟 −40%</div></div>
     <div class="stat"><div class="v num">10<small>万+</small></div><div class="k">高性能线上虚拟机交付</div><div class="s">爱奇艺云 · 0→1</div></div>
   </div>
-</div>
+
+  </div>
+</section>
 
 <!-- ================= PATH ================= -->
 <section id="path">
   <div class="wrap">
     <div class="sh rv">
-      <div class="idx mono"><b>01</b> / 技术主线</div>
+      <div class="idx">技术主线</div>
       <div>
         <h2>一条从内核到智能体的纵深。</h2>
         <p>Agent 的难题，落到最后都是系统问题：上下文怎么缓存，算力怎么调度，成本怎么计量，失败怎么兜底。这些问题我在栈的每一层都亲手处理过——这是我做 AI 基础设施的底气。</p>
@@ -592,7 +723,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <section id="skills">
   <div class="wrap">
     <div class="sh rv">
-      <div class="idx mono"><b>02</b> / 技术能力</div>
+      <div class="idx">技术能力</div>
       <div>
         <h2>四个方向，一套方法：<br>可验证的目标，只继承通过检验的改进。</h2>
       </div>
@@ -634,7 +765,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <section id="work">
   <div class="wrap">
     <div class="sh rv">
-      <div class="idx mono"><b>03</b> / 代表项目</div>
+      <div class="idx">代表项目</div>
       <div>
         <h2>五个项目，各回答一个问题。</h2>
         <p>每个数字都标明测量口径：实验数据与线上数据分开列出，成本一律按绝对美元计，不用 Token 比例。</p>
@@ -880,7 +1011,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <section id="tob">
   <div class="wrap">
     <div class="sh rv">
-      <div class="idx mono"><b>04</b> / ToB 服务</div>
+      <div class="idx">ToB 服务</div>
       <div>
         <h2>先懂行业，再谈智能。</h2>
         <p>五个行业，五种完全不同的约束；共同点是容错极低。我交付的不是一个聊天框，而是嵌进业务流程、能按合同口径验收的系统。客户与合作方信息均已脱敏。</p>
@@ -1204,7 +1335,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <section id="papers">
   <div class="wrap">
     <div class="sh rv">
-      <div class="idx mono"><b>05</b> / 论文与专利</div>
+      <div class="idx">论文与专利</div>
       <div><h2>研究和工程，用同一套标准衡量。</h2></div>
     </div>
     <div class="pubs">
@@ -1240,7 +1371,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <section id="honors">
   <div class="wrap">
     <div class="sh rv">
-      <div class="idx mono"><b>06</b> / 荣誉奖项</div>
+      <div class="idx">荣誉奖项</div>
       <div><h2>荣誉。</h2><p>以下名次均以证书与奖牌原文为准，点击可查看原件。</p></div>
     </div>
     <div class="honors">
@@ -1276,7 +1407,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <section id="press">
   <div class="wrap">
     <div class="sh rv">
-      <div class="idx mono"><b>07</b> / 媒体</div>
+      <div class="idx">媒体</div>
       <div><h2>被报道。</h2></div>
     </div>
     <div class="press rv">
@@ -1290,15 +1421,12 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <footer>
   <div class="wrap">
-    <h2>如果你在做 Agent、推理基础设施，或想把 AI 带进<em>真实行业</em>——我们聊聊。</h2>
-    <div class="links">
-      <a class="btn" href="https://github.com/learningCatHD" target="_blank" rel="noopener">GitHub · learningCatHD</a>
-      <a class="btn" href="https://github.com/LeapLabTHU/cooragent" target="_blank" rel="noopener">Cooragent</a>
-      <a class="btn" href="https://www.leaplab.ai/" target="_blank" rel="noopener">LEAP Lab</a>
-    </div>
-    <div class="fine"><span>© 2026 王政 · Zheng Wang</span><span>数据均注明口径；客户与合作方信息已脱敏 · 更新于 2026 年 11 月</span></div>
+    <h2>如果你在做 Agent、推理基础设施，或想把 AI 带进真实行业——我们聊聊。</h2>
+    <div class="fine"><span>© 2026 王政 · Zheng Wang</span><span>数据均注明口径；客户与合作方信息已脱敏</span></div>
   </div>
 </footer>
+</main>
+</div>
 
 <dialog class="lb" id="lb"><img alt=""><p></p></dialog>
 
@@ -1319,7 +1447,7 @@ footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     io.unobserve(e.target);});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.rv,[data-bars]').forEach(function(el){io.observe(el);});
   // nav highlight
-  var links=[].slice.call(document.querySelectorAll('.nav ul a'));
+  var links=[].slice.call(document.querySelectorAll('.side-nav a'));
   var so=new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}
   });},{rootMargin:'-45% 0px -50% 0px'});
