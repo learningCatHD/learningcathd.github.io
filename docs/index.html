@@ -1,464 +1,912 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b111b">
-  <meta name="description" content="王政（Zheng Wang）的项目作品集。关注智能体系统、模型推理、机器人和工程研究。">
-  <meta property="og:title" content="王政 · 项目作品集">
-  <meta property="og:description" content="智能体系统、模型推理、机器人和工程研究。">
-  <meta property="og:type" content="website">
-  <link rel="canonical" href="https://learningcathd.github.io/">
-  <link rel="stylesheet" href="./assets/site.css">
-  <script defer src="./assets/site.js"></script>
-  <title>王政 · 项目作品集</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王政 · Zheng Wang</title>
+<meta name="description" content="王政：零隙智能创始人 / CEO，清华大学自动化系 LEAP Lab 科研成果转化负责人。智能体系统、Agent 推理基础设施、具身智能与大规模系统工程。">
+<meta property="og:title" content="王政 · Zheng Wang">
+<meta property="og:description" content="把前沿 AI 研究，做成跑得动、算得清、落得了地的系统。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23B4432A'/%3E%3Ctext x='32' y='45' font-family='serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23F5F3EE'%3E政%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F5F3EE; --bg-2:#ECE9E1; --card:#FBFAF7;
+  --ink:#16171B; --ink-2:#3B3C40; --muted:#77756F;
+  --rule:rgba(22,23,27,.13); --rule-2:rgba(22,23,27,.07);
+  --accent:#B4432A; --accent-soft:rgba(180,67,42,.09);
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --w:1180px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1012; --bg-2:#17181B; --card:#141518;
+    --ink:#ECEAE4; --ink-2:#C6C4BE; --muted:#8C8A84;
+    --rule:rgba(236,234,228,.14); --rule-2:rgba(236,234,228,.07);
+    --accent:#E2785A; --accent-soft:rgba(226,120,90,.12);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1012; --bg-2:#17181B; --card:#141518;
+  --ink:#ECEAE4; --ink-2:#C6C4BE; --muted:#8C8A84;
+  --rule:rgba(236,234,228,.14); --rule-2:rgba(236,234,228,.07);
+  --accent:#E2785A; --accent-soft:rgba(226,120,90,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.num{font-family:var(--sans);font-feature-settings:"tnum" 1,"lnum" 1;letter-spacing:-.02em}
+.serif{font-family:var(--serif)}
+.accent{color:var(--accent)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--rule-2)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:24px}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.brand b{font-family:var(--serif);font-weight:700;font-size:18px}
+.brand span{color:var(--muted);font-size:13px}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:14px;color:var(--ink-2)}
+.nav ul a{position:relative;padding:4px 0}
+.nav ul a:hover{color:var(--ink)}
+.nav ul a.on{color:var(--ink)}
+.nav ul a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:var(--accent)}
+.tbtn{width:34px;height:34px;border:1px solid var(--rule);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
+.tbtn:hover{border-color:var(--ink)}
+@media (max-width:900px){.nav ul{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:96px 0 72px;position:relative}
+.hero .eyebrow{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted)}
+.hero .eyebrow i{font-style:normal;color:var(--accent)}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,5.9vw,76px);line-height:1.16;letter-spacing:-.01em;margin:28px 0 40px}
+.hero h1 .nb{white-space:nowrap}
+@media (max-width:760px){.hero h1 .nb{white-space:normal}}
+.hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 82%,var(--accent-soft) 82%)}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:end}
+.hero p.lead{font-size:18px;color:var(--ink-2);max-width:34em}
+.hero p.lead b{color:var(--ink);font-weight:600}
+.creds{border-left:1px solid var(--rule);padding-left:28px;display:grid;gap:14px;font-size:14.5px}
+.creds div{display:grid;grid-template-columns:76px 1fr;gap:12px;color:var(--ink-2)}
+.creds dt{color:var(--muted)}
+.creds a{border-bottom:1px solid var(--rule)}
+.creds a:hover{border-color:var(--accent);color:var(--accent)}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid var(--ink);transition:.2s}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.btn:not(.solid):hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:900px){.hero{padding:64px 0 48px}.hero-grid{grid-template-columns:1fr;gap:36px}.creds{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:24px}}
+
+/* stat band */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.stat{padding:26px 18px 24px 0;border-right:1px solid var(--rule-2)}
+.stat+.stat{padding-left:18px}
+.stat:last-child{border-right:0}
+.stat .v{font-size:clamp(28px,3.1vw,40px);font-weight:600;line-height:1}
+.stat .v small{font-size:.5em;font-weight:500;margin-left:2px;color:var(--muted)}
+.stat .k{font-size:13px;color:var(--ink-2);margin-top:12px;line-height:1.5}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:4px;font-family:var(--mono);letter-spacing:.02em}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(3,1fr)}.stat:nth-child(3n){border-right:0}.stat:nth-child(n+4){border-top:1px solid var(--rule-2)}.stat:nth-child(3n+1){padding-left:0}}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-right:1px solid var(--rule-2)!important;padding-left:14px!important}.stat:nth-child(2n){border-right:0!important}.stat:nth-child(2n+1){padding-left:0!important}.stat:nth-child(n+3){border-top:1px solid var(--rule-2)}}
+
+/* ---------- section ---------- */
+section{padding:120px 0 0}
+.sh{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:56px}
+.sh .idx{color:var(--muted);padding-top:12px}
+.sh .idx b{color:var(--accent);font-weight:500}
+.sh h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.005em}
+.sh p{color:var(--ink-2);font-size:17px;margin-top:18px;max-width:40em}
+@media (max-width:900px){section{padding-top:84px}.sh{grid-template-columns:1fr;gap:10px;margin-bottom:36px}.sh .idx{padding-top:0}}
+
+/* ---------- trajectory ---------- */
+.traj{display:grid;grid-template-columns:1fr 300px;gap:48px}
+.layers{border-top:1px solid var(--ink)}
+.layer{display:grid;grid-template-columns:110px 1fr auto;gap:28px;padding:26px 0;border-bottom:1px solid var(--rule);position:relative}
+.layer::before{content:"";position:absolute;left:-32px;top:0;bottom:0;width:4px;background:var(--accent);opacity:var(--o,.15)}
+.layer .yr{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:5px}
+.layer h3{font-size:18px;font-weight:600;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.layer h3 span{font-size:13.5px;font-weight:400;color:var(--muted)}
+.layer p{color:var(--ink-2);font-size:15px;margin-top:6px}
+.layer .tagline{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);white-space:nowrap;padding-top:6px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--ink)}
+.chips span{display:inline-flex;align-items:center;gap:6px}
+.chips span::before{content:"";width:5px;height:5px;background:var(--accent);border-radius:50%}
+.edu{background:var(--card);border:1px solid var(--rule);padding:28px;align-self:start;position:sticky;top:88px}
+.edu h4{font-size:12px;color:var(--muted);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;font-weight:400;margin-bottom:18px}
+.edu .e{padding:16px 0;border-top:1px solid var(--rule-2)}
+.edu .e:first-of-type{border-top:0;padding-top:0}
+.edu .e b{display:block;font-family:var(--serif);font-size:17px;font-weight:700}
+.edu .e span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:4px;line-height:1.6}
+.edu .quote{margin-top:22px;padding-top:20px;border-top:1px solid var(--rule);font-family:var(--serif);font-size:16px;line-height:1.7;color:var(--ink)}
+@media (max-width:1000px){.traj{grid-template-columns:1fr}.edu{position:static}.layer{grid-template-columns:1fr;gap:6px}.layer .tagline{text-align:left;order:-1;padding:0}.layer::before{left:-16px}}
+
+/* ---------- capabilities ---------- */
+.caps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.cap{padding:30px 26px 32px 0;border-right:1px solid var(--rule)}
+.cap+.cap{padding-left:26px}
+.cap:last-child{border-right:0}
+.cap .n{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.cap h3{font-family:var(--serif);font-size:22px;font-weight:700;margin:14px 0 12px}
+.cap p{font-size:14.5px;color:var(--ink-2)}
+.cap ul{list-style:none;margin-top:18px;font-size:13px;color:var(--muted);display:grid;gap:6px;font-family:var(--mono);letter-spacing:.01em}
+.cap .proof{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule-2);font-size:13px;color:var(--ink)}
+.cap .proof b{color:var(--accent);font-weight:500}
+@media (max-width:1000px){.caps{grid-template-columns:1fr 1fr}.cap:nth-child(2n){border-right:0}.cap:nth-child(n+3){border-top:1px solid var(--rule)}.cap:nth-child(2n+1){padding-left:0}.cap:nth-child(2n){padding-left:26px}}
+@media (max-width:560px){.caps{grid-template-columns:1fr}.cap{border-right:0!important;padding:26px 0!important}.cap+.cap{border-top:1px solid var(--rule)}}
+
+/* ---------- flagship projects ---------- */
+.proj{border-top:1px solid var(--ink);padding:56px 0 64px}
+.proj + .proj{margin-top:0}
+.ph{display:grid;grid-template-columns:200px 1fr;gap:40px}
+.ph .meta{color:var(--muted);display:grid;gap:8px;align-content:start}
+.ph .meta .no{font-family:var(--serif);font-size:56px;line-height:1;font-weight:900;color:var(--accent)}
+.ph .meta .cat{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.ph h3{font-family:var(--sans);font-weight:700;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em;line-height:1.1}
+.ph h3 small{font-family:var(--serif);font-size:.5em;font-weight:500;color:var(--muted);margin-left:14px;letter-spacing:0}
+.ph .thesis{font-family:var(--serif);font-size:clamp(19px,1.9vw,24px);line-height:1.6;margin-top:18px;max-width:30em;font-weight:500}
+.ph .role{display:inline-flex;gap:10px;align-items:center;margin-top:18px;font-size:13px;color:var(--ink-2);border:1px solid var(--rule);padding:4px 12px;border-radius:999px}
+.ph .role::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.pb{display:grid;grid-template-columns:200px 1fr 360px;gap:40px;margin-top:44px}
+.pb .side{font-size:13px;color:var(--muted);display:grid;gap:6px;align-content:start}
+.pb .side a{color:var(--ink);border-bottom:1px solid var(--rule);justify-self:start}
+.pb .side a:hover{color:var(--accent);border-color:var(--accent)}
+.pb .side .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.pb .side .stack{margin-top:18px}
+.pb .side .stack span{display:block;color:var(--ink-2)}
+.prob{font-size:16px;color:var(--ink-2);padding-bottom:22px;border-bottom:1px dashed var(--rule);margin-bottom:22px}
+.prob b{color:var(--ink);font-weight:600}
+.mech{list-style:none;display:grid;gap:20px;counter-reset:m}
+.mech li{display:grid;grid-template-columns:28px 1fr;gap:10px;counter-increment:m}
+.mech li::before{content:counter(m,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:4px}
+.mech b{display:block;font-weight:600;font-size:16px;color:var(--ink)}
+.mech span{display:block;font-size:14.5px;color:var(--ink-2);margin-top:2px}
+.metrics{background:var(--card);border:1px solid var(--rule);padding:26px 26px 22px;align-self:start}
+.metrics .t{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.m{padding:16px 0;border-top:1px solid var(--rule-2)}
+.m:first-of-type{border-top:0}
+.m .v{font-size:34px;font-weight:600;line-height:1.05}
+.m .v.ac{color:var(--accent)}
+.m .v small{font-size:.48em;color:var(--muted);font-weight:500;margin-left:4px}
+.m .k{font-size:13.5px;color:var(--ink-2);margin-top:6px;line-height:1.5}
+.metrics .foot{font-size:11.5px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px solid var(--rule-2);line-height:1.6}
+@media (max-width:1100px){.pb{grid-template-columns:1fr 320px}.pb .side{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));order:3;gap:6px 24px}.pb .side .stack{margin-top:0}}
+@media (max-width:900px){.ph{grid-template-columns:1fr;gap:16px}.ph .meta{grid-template-columns:auto 1fr;align-items:end;gap:16px}.ph .meta .no{font-size:44px}.pb{grid-template-columns:1fr;gap:28px;margin-top:30px}.ph h3 small{display:block;margin:6px 0 0}}
+
+/* figures inside projects */
+.fig{margin-top:30px;border:1px solid var(--rule);background:var(--card);padding:22px 22px 18px}
+.fig .cap-t{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.band{display:flex;height:46px;border:1px solid var(--ink);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em}
+.band div{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
+.band .pin{flex:3.2;background:var(--ink);color:var(--bg)}
+.band .fold{flex:4.6;background:repeating-linear-gradient(135deg,var(--accent-soft) 0 6px,transparent 6px 12px);color:var(--accent);border-left:1px solid var(--ink)}
+.band .drop{flex:1.6;border-left:1px dashed var(--ink);color:var(--muted)}
+.band-legend{display:grid;grid-template-columns:3.2fr 4.6fr 1.6fr;gap:12px;margin-top:12px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.band-legend b{display:block;color:var(--ink);font-weight:600;font-size:12.5px}
+@media (max-width:640px){.band{height:auto;flex-direction:column}.band div{padding:10px 12px}.band .fold,.band .drop{border-left:0;border-top:1px solid var(--ink)}.band .drop{border-top-style:dashed}.band-legend{grid-template-columns:1fr}}
+
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:150px 1fr 70px;gap:14px;align-items:center;font-size:13px}
+.bar .l{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .track{height:14px;position:relative;background:var(--rule-2)}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--ink);width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.bar.hi .fill{background:var(--accent)}
+.bar .r{font-feature-settings:"tnum" 1;text-align:right;font-weight:600}
+.bar.hi .r{color:var(--accent)}
+.fig .note{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.6}
+@media (max-width:560px){.bar{grid-template-columns:96px 1fr 54px;gap:10px;font-size:12px}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+.duo h5{font-size:12.5px;font-weight:600;margin-bottom:10px;color:var(--ink)}
+
+.reject{width:100%;border-collapse:collapse;font-size:13px}
+.reject td{padding:9px 0;border-top:1px solid var(--rule-2);vertical-align:top}
+.reject td:first-child{color:var(--ink);padding-right:12px}
+.reject td:nth-child(2){color:var(--muted);font-family:var(--mono);font-size:12px;white-space:nowrap;padding-right:12px}
+.reject td:last-child{color:var(--ink-2);text-align:right}
+.reject .x{color:var(--accent)}
+
+/* ---------- cases ---------- */
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--ink)}
+.case{padding:34px 34px 36px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column}
+.case:nth-child(2n){padding:34px 0 36px 34px;border-left:1px solid var(--rule)}
+.case .top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.case .sec{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.case .st{font-size:12px;color:var(--muted);border:1px solid var(--rule);padding:2px 10px;border-radius:999px;white-space:nowrap}
+.case h3{font-family:var(--serif);font-size:24px;font-weight:700;margin:14px 0 10px;line-height:1.35}
+.case > p{font-size:15px;color:var(--ink-2)}
+.case .kv{display:flex;gap:28px;margin:22px 0 4px;flex-wrap:wrap}
+.case .kv div b{display:block;font-size:26px;font-weight:600;line-height:1.1}
+.case .kv div span{font-size:12px;color:var(--muted)}
+.case details{margin-top:18px;border-top:1px solid var(--rule-2);padding-top:14px}
+.case summary{cursor:pointer;list-style:none;font-size:13.5px;color:var(--ink);display:flex;align-items:center;gap:8px;user-select:none}
+.case summary::-webkit-details-marker{display:none}
+.case summary::before{content:"+";font-family:var(--mono);width:18px;height:18px;border:1px solid var(--rule);display:grid;place-items:center;font-size:12px;transition:.2s}
+.case details[open] summary::before{content:"−";background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.case details ul{list-style:none;margin-top:14px;display:grid;gap:10px;font-size:14px;color:var(--ink-2)}
+.case details li{padding-left:16px;position:relative}
+.case details li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:1px;background:var(--accent)}
+.case details li b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.cases{grid-template-columns:1fr}.case,.case:nth-child(2n){padding:30px 0;border-left:0}}
+
+/* ---------- pubs ---------- */
+.pubs{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.plist{border-top:1px solid var(--ink)}
+.plist h4{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;padding:16px 0 4px}
+.pi{padding:16px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:16px}
+.pi .tt{font-size:15px;line-height:1.55;color:var(--ink)}
+.pi .tt i{font-style:normal;color:var(--muted);font-size:13px;display:block;margin-top:4px}
+.pi .vn{font-family:var(--mono);font-size:11.5px;color:var(--accent);white-space:nowrap;padding-top:3px;text-align:right}
+.pi a.tt:hover{color:var(--accent)}
+@media (max-width:900px){.pubs{grid-template-columns:1fr;gap:28px}}
+
+/* ---------- honors ---------- */
+.honors{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.aw{cursor:zoom-in;display:block;text-align:left;background:none;border:0;color:inherit;font:inherit}
+.aw .ph-img{aspect-ratio:4/5;overflow:hidden;background:var(--bg-2);border:1px solid var(--rule)}
+.aw img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s;filter:saturate(.85)}
+.aw:hover img{transform:scale(1.04);filter:saturate(1)}
+.aw .lv{font-family:var(--serif);font-size:22px;font-weight:700;margin-top:16px;color:var(--accent)}
+.aw .nm{font-size:14.5px;font-weight:500;margin-top:4px;line-height:1.5}
+.aw .yr{font-size:12.5px;color:var(--muted);margin-top:4px}
+.hlist{margin-top:44px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1fr 1fr}
+.hl{display:grid;grid-template-columns:1fr auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.hl:nth-child(2n+1){padding-right:28px}
+.hl:nth-child(2n){padding-left:28px;border-left:1px solid var(--rule)}
+.hl span{color:var(--muted);font-size:13px;display:block}
+.hl b{font-weight:600;color:var(--accent);white-space:nowrap;font-size:14px}
+@media (max-width:900px){.honors{grid-template-columns:1fr 1fr}.hlist{grid-template-columns:1fr}.hl:nth-child(n){padding:16px 0;border-left:0}}
+
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:92vh;margin:auto}
+dialog.lb::backdrop{background:rgba(8,8,10,.82);backdrop-filter:blur(4px)}
+dialog.lb img{max-height:86vh;width:auto;margin:0 auto}
+dialog.lb p{color:#eee;text-align:center;font-size:14px;margin-top:12px}
+
+/* ---------- media ---------- */
+.press{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.pr{padding:24px 22px 24px 0;border-right:1px solid var(--rule-2)}
+.pr+.pr{padding-left:22px}
+.pr:last-child{border-right:0}
+.pr .o{font-family:var(--serif);font-weight:700;font-size:18px}
+.pr p{font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.6}
+.pr a{color:var(--accent);font-size:13px;display:inline-block;margin-top:10px}
+@media (max-width:900px){.press{grid-template-columns:1fr 1fr}.pr:nth-child(2n){border-right:0}.pr:nth-child(n+3){border-top:1px solid var(--rule-2)}.pr:nth-child(2n+1){padding-left:0}}
+@media (max-width:560px){.press{grid-template-columns:1fr}.pr{padding:20px 0!important;border-right:0!important}.pr+.pr{border-top:1px solid var(--rule-2)}}
+
+/* ---------- footer ---------- */
+footer{margin-top:140px;background:var(--ink);color:var(--bg);padding:84px 0 40px}
+footer h2{font-family:var(--serif);font-weight:900;font-size:clamp(32px,4.6vw,60px);line-height:1.2;max-width:14em}
+footer h2 em{font-style:normal;color:var(--accent)}
+footer .links{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+footer .btn{border-color:color-mix(in srgb,var(--bg) 40%,transparent);color:var(--bg)}
+footer .btn:hover{border-color:var(--accent);color:var(--accent)}
+footer .fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:84px;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent);font-size:12.5px;color:color-mix(in srgb,var(--bg) 55%,transparent)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.bar .fill{transition:none}html{scroll-behavior:auto}}
+.no-js .rv{opacity:1;transform:none}
+</style>
 </head>
-<body>
-  <a class="skip-link" href="#main">跳到主内容</a>
-  <header class="site-header" id="top">
-    <div class="container header-content">
-      <a class="wordmark" href="#top" aria-label="王政，返回顶部"><span aria-hidden="true">ZW</span><span>王政</span></a>
-      <nav aria-label="主导航">
-        <a href="#featured">代表项目</a>
-        <a href="#projects">项目索引</a>
-        <a href="#honors">荣誉</a>
-        <a href="#about">关于我</a>
-      </nav>
-      <a class="header-github" href="https://github.com/learningCatHD">GitHub</a>
+<body class="no-js">
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>王政</b><span>Zheng Wang</span></a>
+    <ul>
+      <li><a href="#path">主线</a></li>
+      <li><a href="#skills">能力</a></li>
+      <li><a href="#work">代表项目</a></li>
+      <li><a href="#cases">产业落地</a></li>
+      <li><a href="#papers">论文专利</a></li>
+      <li><a href="#honors">荣誉</a></li>
+    </ul>
+    <button class="tbtn" id="theme" aria-label="切换深浅色">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow mono"><span><i>●</i>&nbsp; AI Systems Engineer · Founder</span><span>智能体</span><span>推理基础设施</span><span>具身智能</span><span>大规模系统</span></div>
+    <h1 class="rv">把前沿 AI 研究，<br><span class="nb">做成<em>跑得动、算得清、落得了地</em></span><br>的系统。</h1>
+    <div class="hero-grid">
+      <div class="rv">
+        <p class="lead">我是王政，<b>零隙智能（SeamLess AI）创始人 / CEO</b>，清华大学自动化系 <b>LEAP Lab 科研成果转化负责人</b>。过去十年，我从 Linux 内核与网络虚拟化做起，经历十万台虚拟机的云平台、亿级请求的在线推理，一路做到今天的多智能体框架与 Agent 推理基础设施。</p>
+        <div class="cta">
+          <a class="btn solid" href="#work">看代表项目 →</a>
+          <a class="btn" href="https://github.com/learningCatHD" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <dl class="creds rv">
+        <div><dt>现任</dt><dd>零隙智能 创始人 / CEO</dd></div>
+        <div><dt>学术</dt><dd>清华自动化系双硕士，师从黄高教授<br>LEAP Lab 科研成果转化负责人</dd></div>
+        <div><dt>论文</dt><dd>CIKM 2026 第一作者 · CostRAG</dd></div>
+        <div><dt>开源</dt><dd><a href="https://github.com/LeapLabTHU/cooragent" target="_blank" rel="noopener">Cooragent</a> · 1.7k+ Star</dd></div>
+        <div><dt>此前</dt><dd>航天九院 · 小红书 · 爱奇艺 · 新华三</dd></div>
+      </dl>
     </div>
-  </header>
-  <main id="main">
-    <section class="hero container" aria-labelledby="hero-name">
-      <div class="hero-content">
-        <p class="eyebrow hero-kicker">AI 系统与工程作品集</p>
-        <h1 id="hero-name">王政 <span lang="en">Zheng Wang</span></h1>
-        <p class="hero-description">我做智能体系统、模型推理和机器人，把研究想法变成能运行、能评估的工程系统。</p>
-        <div class="hero-actions">
-          <a class="button-primary" href="#projects">浏览项目</a>
-          <a class="button-secondary" href="#about">关于我</a>
-        </div>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <img src="./assets/silicon-wafer.webp" alt="" width="1200" height="800" fetchpriority="high">
-      </div>
-    </section>
-    <section class="section container" id="featured" aria-labelledby="featured-title">
-      <div class="section-heading"><h2 id="featured-title">代表项目</h2></div>
-      <div class="featured-grid">
-        <article class="feature feature-cooragent">
-          <div class="feature-graphic" aria-hidden="true">
-            <span class="graphic-caption">多智能体工作流</span>
-            <div class="graphic-flow"><span>任务</span><span>规划器</span><span>智能体</span></div>
-          </div>
-          <div class="feature-content">
-            <p class="eyebrow">智能体 <span class="separator">/</span> 端到端设计与交付</p>
-            <h3>Cooragent</h3>
-            <p>让用户用自然语言组装可复用的多智能体工作流。</p>
-            <a class="feature-link" href="./p/cooragent/" aria-label="查看 Cooragent 详情">查看详情</a>
-          </div>
-        </article>
-        <article class="feature feature-telos">
-          <div class="feature-graphic" aria-hidden="true">
-            <span class="graphic-caption">前缀复用</span>
-            <div class="graphic-flow"><span>固定</span><span>折叠</span><span>移除</span></div>
-          </div>
-          <div class="feature-content">
-            <p class="eyebrow">模型推理 <span class="separator">/</span> 推理系统与 SDK 开发</p>
-            <h3>TELOS</h3>
-            <p>用稳定前缀减少长会话里的重复计算。</p>
-            <a class="feature-link" href="./p/telos/" aria-label="查看 TELOS 详情">查看详情</a>
-          </div>
-        </article>
-        <article class="feature feature-heat">
-          <div class="feature-graphic" aria-hidden="true">
-            <span class="graphic-caption">三级规划</span>
-            <div class="graphic-flow"><span>全局路线</span><span>房间调度</span><span>施工动作</span></div>
-          </div>
-          <div class="feature-content">
-            <p class="eyebrow">机器人 <span class="separator">/</span> 合作项目 · 论文一作</p>
-            <h3>HEAT</h3>
-            <p>让抹灰机器人把房间级规划转化为现场施工动作。</p>
-            <a class="feature-link" href="./p/heat/" aria-label="查看 HEAT 详情">查看详情</a>
-          </div>
-        </article></div>
-    </section>
-    <section class="section container" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading"><h2 id="projects-title">项目索引</h2><p id="project-count" aria-live="polite">17 个项目</p></div>
-      <form id="project-filters" class="filters" role="search" hidden>
-        <div class="filter-buttons" role="group" aria-label="按领域筛选">
-          <button type="button" data-filter="all" aria-pressed="true">全部</button>
-          <button type="button" data-filter="agents" aria-pressed="false">智能体</button><button type="button" data-filter="inference" aria-pressed="false">模型推理</button><button type="button" data-filter="robotics" aria-pressed="false">机器人</button><button type="button" data-filter="research" aria-pressed="false">研究与工程</button><button type="button" data-filter="products" aria-pressed="false">应用工具</button>
-        </div>
-        <div class="search-field">
-          <label class="sr-only" for="project-search">搜索项目或技术</label>
-          <input id="project-search" type="search" placeholder="搜索项目或技术" autocomplete="off">
-        </div>
-      </form>
-      <div class="project-list">
-        <details class="project" id="project-cooragent" data-project data-category="agents" data-search="cooragent 让用户用自然语言组装可复用的多智能体工作流。 端到端设计与交付 智能体 多智能体 任务规划 工作流 agent factory 根据目标生成可编辑的智能体配置,自动选择工具并完善提示词。 agent workflow 由规划器挑选智能体、拆分任务和安排执行顺序,生成的工作流可保存并反复打磨。 为工作流提供创建、打磨和生产三个入口,让交互探索形成可复用的配置。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">Cooragent</span>
-              <span class="project-headline">让用户用自然语言组装可复用的多智能体工作流。</span>
-            </span>
-            <span class="project-category agents">智能体</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">端到端设计与交付</p>
-            <ul class="project-highlights"><li>Agent Factory 根据目标生成可编辑的智能体配置，自动选择工具并完善提示词。</li><li>Agent Workflow 由规划器挑选智能体、拆分任务和安排执行顺序，生成的工作流可保存并反复打磨。</li><li>为工作流提供创建、打磨和生产三个入口，让交互探索形成可复用的配置。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>多智能体</li><li>任务规划</li><li>工作流</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/LeapLabTHU/cooragent">官方 GitHub</a><a href="https://github.com/learningCatHD/learningCatHD#projects">贡献说明</a><a href="https://github.com/brainleap-ai/video-site">项目演示</a><a href="./p/cooragent/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-telos" data-project data-category="inference" data-search="telos 用稳定前缀减少长会话里的重复计算。 推理系统与 sdk 开发 模型推理 kv cache ascend agent 网关 昇腾推理侧结合多实例并行、pin / fold / drop 前缀治理协议和紧凑的工具接口,并与 mindie / cann 集成。 开放的 sdk 在 agent 与上游模型之间提供缓存感知的网关,也提供本地看板查看缓存命中和调用成本。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">TELOS</span>
-              <span class="project-headline">用稳定前缀减少长会话里的重复计算。</span>
-            </span>
-            <span class="project-category inference">模型推理</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">推理系统与 SDK 开发</p>
-            <ul class="project-highlights"><li>昇腾推理侧结合多实例并行、PIN / FOLD / DROP 前缀治理协议和紧凑的工具接口，并与 MindIE / CANN 集成。</li><li>开放的 SDK 在 Agent 与上游模型之间提供缓存感知的网关，也提供本地看板查看缓存命中和调用成本。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>KV Cache</li><li>Ascend</li><li>Agent 网关</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/eryflow/telos-sdk">公开 SDK</a><a href="https://github.com/learningCatHD/learningCatHD#projects">昇腾推理介绍</a><a href="./p/telos/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-heat" data-project data-category="robotics" data-search="heat 让抹灰机器人把房间级规划转化为现场施工动作。 合作项目 · 论文一作 机器人 分层规划 施工机器人 sim-to-real 与合作团队构建三级规划:全局路线、跨房间任务调度和房间内执行。 把语言模型规划与强化学习、视觉感知和符号约束结合,连接 virtualhome 仿真评估与现场验证。 据公开项目介绍,抹灰机器人的现场任务完成率为 90%。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">HEAT</span>
-              <span class="project-headline">让抹灰机器人把房间级规划转化为现场施工动作。</span>
-            </span>
-            <span class="project-category robotics">机器人</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">合作项目 · 论文一作</p>
-            <ul class="project-highlights"><li>与合作团队构建三级规划：全局路线、跨房间任务调度和房间内执行。</li><li>把语言模型规划与强化学习、视觉感知和符号约束结合，连接 VirtualHome 仿真评估与现场验证。</li><li>据公开项目介绍，抹灰机器人的现场任务完成率为 90%。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>分层规划</li><li>施工机器人</li><li>Sim-to-Real</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD#projects">公开项目介绍</a><a href="./p/heat/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-gapnil" data-project data-category="inference" data-search="gapnil 在消费级显卡上运行大规模视频模型。 项目展示与发布 模型推理 视频推理 rtx 5090 推理基准 团队用 8 张无 nvlink 的 rtx 5090 运行 330 亿参数的视频生成模型。 按公开测试记录,720p(1280 × 720)的 5.17 秒视频生成耗时为 4.83 秒(样本量 152,2026 年 9–10 月)。 团队用数值对齐、画质和稳定性验收智能体提出的优化,再比较推理性能。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">Gapnil</span>
-              <span class="project-headline">在消费级显卡上运行大规模视频模型。</span>
-            </span>
-            <span class="project-category inference">模型推理</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">项目展示与发布</p>
-            <ul class="project-highlights"><li>团队用 8 张无 NVLink 的 RTX 5090 运行 330 亿参数的视频生成模型。</li><li>按公开测试记录，720p（1280 × 720）的 5.17 秒视频生成耗时为 4.83 秒（样本量 152，2026 年 9–10 月）。</li><li>团队用数值对齐、画质和稳定性验收智能体提出的优化，再比较推理性能。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>视频推理</li><li>RTX 5090</li><li>推理基准</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/gapnil-ai/io">公开基准与架构</a><a href="https://gapnil-ai.github.io/io/">项目展示</a><a href="./p/gapnil/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-tokenfly" data-project data-category="inference" data-search="tokenfly 把文本、图像与视频模型集中到同一个开发者门户。 模型服务与开发者门户 模型推理 模型服务 api 开发者工具 参与模型服务的 api 与门户开发,覆盖文本和图像 api,以及独立的视频生成接口。 门户把接口说明、密钥管理和在线试用串成开发者可直接操作的流程。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">TokenFly</span>
-              <span class="project-headline">把文本、图像与视频模型集中到同一个开发者门户。</span>
-            </span>
-            <span class="project-category inference">模型推理</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">模型服务与开发者门户</p>
-            <ul class="project-highlights"><li>参与模型服务的 API 与门户开发，覆盖文本和图像 API，以及独立的视频生成接口。</li><li>门户把接口说明、密钥管理和在线试用串成开发者可直接操作的流程。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>模型服务</li><li>API</li><li>开发者工具</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://tokenfly.pro/">产品站点</a><a href="https://tokenfly.pro/docs">API 文档</a><a href="./p/tokenfly/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-agentv" data-project data-category="products" data-search="agentv 把机位、焦距和相机路径变成可操作的视频生成参数。 项目展示与发布 应用工具 视频生成 3d 预演 镜头规划 演示用对话搭建三维空间,在其中设置摄像机位置、视场角和路径,再生成视频画面。 团队通过可视化的空间布局串起分镜设计与模型输出。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">AgentV</span>
-              <span class="project-headline">把机位、焦距和相机路径变成可操作的视频生成参数。</span>
-            </span>
-            <span class="project-category products">应用工具</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">项目展示与发布</p>
-            <ul class="project-highlights"><li>演示用对话搭建三维空间，在其中设置摄像机位置、视场角和路径，再生成视频画面。</li><li>团队通过可视化的空间布局串起分镜设计与模型输出。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>视频生成</li><li>3D 预演</li><li>镜头规划</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://gapnil-ai.github.io/io/">演示与资料</a><a href="https://github.com/gapnil-ai/io">公开说明</a><a href="./p/agentv/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-costrag" data-project data-category="research" data-search="costrag 用便宜的现成信号判断何时停止,并按需生成文档元数据。 研究一作 研究与工程 rag 提前终止 评估 score-gated termination 利用检索阶段的已有分数,判断是否跳过后续的规划模型调用。 access-driven materialization 把文档元数据生成延后到实际检索访问时,并按每个解决的查询记录美元成本。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">CostRAG</span>
-              <span class="project-headline">用便宜的现成信号判断何时停止，并按需生成文档元数据。</span>
-            </span>
-            <span class="project-category research">研究与工程</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">研究一作</p>
-            <ul class="project-highlights"><li>Score-Gated Termination 利用检索阶段的已有分数，判断是否跳过后续的规划模型调用。</li><li>Access-Driven Materialization 把文档元数据生成延后到实际检索访问时，并按每个解决的查询记录美元成本。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>RAG</li><li>提前终止</li><li>评估</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/telos-pro/costrag">公开研究仓库</a><a href="https://github.com/learningCatHD/learningCatHD#selected-publications">作者简介</a><a href="./p/costrag/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-curiocut" data-project data-category="products" data-search="curiocut 把订阅频道的新视频转成带时间戳的摘要和双语片段。 个人开源项目 应用工具 mcp youtube ffmpeg 按个人兴趣评估新上传内容,将摘要和推荐片段定位到原视频时间点。 用 ffmpeg 烧录中英字幕,提供 dashboard、cli 和标准 mcp 接口调用同一流程。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">CurioCut</span>
-              <span class="project-headline">把订阅频道的新视频转成带时间戳的摘要和双语片段。</span>
-            </span>
-            <span class="project-category products">应用工具</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">个人开源项目</p>
-            <ul class="project-highlights"><li>按个人兴趣评估新上传内容，将摘要和推荐片段定位到原视频时间点。</li><li>用 FFmpeg 烧录中英字幕，提供 Dashboard、CLI 和标准 MCP 接口调用同一流程。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>MCP</li><li>YouTube</li><li>FFmpeg</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/CurioCut">GitHub</a><a href="./p/curiocut/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-clarity" data-project data-category="products" data-search="clarity finance 用可保存的任务计划和研究记录组织金融分析智能体。 开发与迭代 应用工具 claude skills 多智能体 分析工作流 公开框架基于 claude skills,通过计划、发现和进度文件协调多个专业子智能体。 文件化的中间产物让跨会话的分析任务可以继续执行和回查。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">Clarity Finance</span>
-              <span class="project-headline">用可保存的任务计划和研究记录组织金融分析智能体。</span>
-            </span>
-            <span class="project-category products">应用工具</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">开发与迭代</p>
-            <ul class="project-highlights"><li>公开框架基于 Claude Skills，通过计划、发现和进度文件协调多个专业子智能体。</li><li>文件化的中间产物让跨会话的分析任务可以继续执行和回查。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>Claude Skills</li><li>多智能体</li><li>分析工作流</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/cooragent/ClarityFinance">公开框架</a><a href="./p/clarity/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-cardiac-ultrasound" data-project data-category="robotics" data-search="自主心脏超声机器人 把超声感知、扫查决策和机器人控制接成闭环。 合作项目 · 工程团队负责人 机器人 超声感知 闭环控制 医疗机器人 系统结合超声图像感知与机器人控制,使后续扫查动作可以参考当前观测结果。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">自主心脏超声机器人</span>
-              <span class="project-headline">把超声感知、扫查决策和机器人控制接成闭环。</span>
-            </span>
-            <span class="project-category robotics">机器人</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">合作项目 · 工程团队负责人</p>
-            <ul class="project-highlights"><li>系统结合超声图像感知与机器人控制，使后续扫查动作可以参考当前观测结果。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>超声感知</li><li>闭环控制</li><li>医疗机器人</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD#projects">公开项目介绍</a><a href="https://github.com/learningCatHD/learningCatHD/blob/main/README_zh.md">公开任职记录</a><a href="./p/cardiac-ultrasound/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-wireline-telemetry" data-project data-category="research" data-search="井下缆线高速遥测 用频域均衡处理长井下缆线的通信信道失真。 会议论文一作 研究与工程 信号处理 频域均衡 imccc 2015 针对测井遥测中的频率与相位偏移设计频域通信方案,改善长距离有线遥测的可靠性。 完成 ofdm 井下传输方案的理论设计与样机实现。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">井下缆线高速遥测</span>
-              <span class="project-headline">用频域均衡处理长井下缆线的通信信道失真。</span>
-            </span>
-            <span class="project-category research">研究与工程</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">会议论文一作</p>
-            <ul class="project-highlights"><li>针对测井遥测中的频率与相位偏移设计频域通信方案，改善长距离有线遥测的可靠性。</li><li>完成 OFDM 井下传输方案的理论设计与样机实现。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>信号处理</li><li>频域均衡</li><li>IMCCC 2015</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://doi.org/10.1109/IMCCC.2015.301">论文 DOI</a><a href="https://github.com/learningCatHD/learningCatHD/blob/main/README_zh.md">样机项目说明</a><a href="./p/wireline-telemetry/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-pipeline-detection" data-project data-category="research" data-search="油田地下管线检测 研究垂直磁场及其解析信号在埋地管线定位中的适用性。 期刊论文合著 研究与工程 磁法探测 信号处理 jge 2015 利用管线引起的磁场异常分析检测条件,将磁测读数与管线位置解释联系起来。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">油田地下管线检测</span>
-              <span class="project-headline">研究垂直磁场及其解析信号在埋地管线定位中的适用性。</span>
-            </span>
-            <span class="project-category research">研究与工程</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">期刊论文合著</p>
-            <ul class="project-highlights"><li>利用管线引起的磁场异常分析检测条件，将磁测读数与管线位置解释联系起来。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>磁法探测</li><li>信号处理</li><li>JGE 2015</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://academic.oup.com/jge/article/12/3/340/5110774">期刊论文</a><a href="./p/pipeline-detection/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-plato" data-project data-category="products" data-search="plato 围绕主动思考设计在线教育体验。 创业团队项目 应用工具 在线教育 学习工具 在零隙智能期间参与构建 plato,把主动思考作为在线教育平台的产品方向。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">Plato</span>
-              <span class="project-headline">围绕主动思考设计在线教育体验。</span>
-            </span>
-            <span class="project-category products">应用工具</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">创业团队项目</p>
-            <ul class="project-highlights"><li>在零隙智能期间参与构建 Plato，把主动思考作为在线教育平台的产品方向。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>在线教育</li><li>学习工具</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD/blob/main/README_zh.md">公开项目介绍</a><a href="./p/plato/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-iqiyi-cloud" data-project data-category="research" data-search="爱奇艺 vm 云平台 从零搭建面向在线服务的虚拟机云平台。 云平台负责人 研究与工程 虚拟机 云平台 资源调度 公开履历记录平台服务规模超过 10 万台虚拟机。 同期公开两项本人署名的专利申请:用监控指标预测资源调度概率,以及按监测任务提取特征、检测异常。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">爱奇艺 VM 云平台</span>
-              <span class="project-headline">从零搭建面向在线服务的虚拟机云平台。</span>
-            </span>
-            <span class="project-category research">研究与工程</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">云平台负责人</p>
-            <ul class="project-highlights"><li>公开履历记录平台服务规模超过 10 万台虚拟机。</li><li>同期公开两项本人署名的专利申请：用监控指标预测资源调度概率，以及按监测任务提取特征、检测异常。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>虚拟机</li><li>云平台</li><li>资源调度</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD/blob/main/README_zh.md">公开履历</a><a href="https://patents.google.com/patent/CN112667398A/zh">资源调度专利</a><a href="https://patents.google.com/patent/CN111309539A/zh">异常监测专利</a><a href="./p/iqiyi-cloud/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-xiaohongshu-serving" data-project data-category="inference" data-search="小红书算法工程平台 组建算法工程团队,建设在线推理基础设施。 算法工程负责人 模型推理 在线推理 排序系统 工程团队 从零搭建算法工程团队,开展面向在线业务的推理与排序系统工程。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">小红书算法工程平台</span>
-              <span class="project-headline">组建算法工程团队，建设在线推理基础设施。</span>
-            </span>
-            <span class="project-category inference">模型推理</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">算法工程负责人</p>
-            <ul class="project-highlights"><li>从零搭建算法工程团队，开展面向在线业务的推理与排序系统工程。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>在线推理</li><li>排序系统</li><li>工程团队</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD/blob/main/README_zh.md">公开履历</a><a href="./p/xiaohongshu-serving/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-h3c-networking" data-project data-category="research" data-search="新华三内核网络虚拟化 承担内核层的网络虚拟化工程工作。 核心网络工程师 研究与工程 网络虚拟化 系统工程 从零搭建 cr19x 系列核心路由器虚拟控制平台,并为企业路由器开发 vxlan 协议能力。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">新华三内核网络虚拟化</span>
-              <span class="project-headline">承担内核层的网络虚拟化工程工作。</span>
-            </span>
-            <span class="project-category research">研究与工程</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">核心网络工程师</p>
-            <ul class="project-highlights"><li>从零搭建 CR19x 系列核心路由器虚拟控制平台，并为企业路由器开发 VXLAN 协议能力。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>网络虚拟化</li><li>系统工程</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD#industry-track-condensed">公开履历</a><a href="https://github.com/learningCatHD/learningCatHD/blob/main/README_zh.md">公开项目履历</a><a href="./p/h3c-networking/">项目页</a></div>
-          </div>
-        </details>
-        <details class="project" id="project-heterogeneous-edge-cloud" data-project data-category="research" data-search="异构边云计算 在异构计算环境下开展边缘与云计算工程。 工程经历 研究与工程 边缘计算 异构算力 云基础设施 工程经历由云平台、在线服务延伸到边缘侧与云侧的异构计算系统。">
-          <summary>
-            <span class="project-main">
-              <span class="project-name" role="heading" aria-level="3">异构边云计算</span>
-              <span class="project-headline">在异构计算环境下开展边缘与云计算工程。</span>
-            </span>
-            <span class="project-category research">研究与工程</span>
-            <span class="project-expand" aria-hidden="true"></span>
-          </summary>
-          <div class="project-body">
-            <p class="project-role">工程经历</p>
-            <ul class="project-highlights"><li>工程经历由云平台、在线服务延伸到边缘侧与云侧的异构计算系统。</li></ul>
-            <ul class="project-tags" aria-label="相关技术"><li>边缘计算</li><li>异构算力</li><li>云基础设施</li></ul>
-            <div class="source-links" aria-label="公开资料"><a href="https://github.com/learningCatHD/learningCatHD#industry-track-condensed">公开履历</a><a href="./p/heterogeneous-edge-cloud/">项目页</a></div>
-          </div>
-        </details></div>
-      <p class="catalogue-note">收录有公开资料、可说明个人参与的项目。资料核对于 <time datetime="2026-11-30">2026 年 11 月 30 日</time>。</p>
-      <p id="no-results" class="no-results" hidden>没有找到符合条件的项目。试试其他关键词或选择“全部”。</p>
-    </section>
-    <section class="section container" id="honors" aria-labelledby="honors-title">
-      <div class="section-heading"><h2 id="honors-title">荣誉与奖项</h2></div>
-      <div class="honors-grid">
-        <div class="honors-group">
-          <h3>团队竞赛</h3>
-          <ul class="honors-list">
-            <li>
-              <div>
-                <strong>昇腾 AI 创新大赛全国总决赛</strong>
-                <p><time datetime="2025">2025</time> · 初创赛道 · 零隙智能 <a href="./p/cooragent/">Cooragent</a> 团队</p>
-              </div>
-              <span class="honor-result">铜奖</span>
-            </li>
-            <li>
-              <div>
-                <strong>昌平区数字经济科创大赛（CDIC）</strong>
-                <p><time datetime="2025">2025</time> · <a href="https://www.bc-tid.com/content/details26_10300.html">Cooragent 项目</a></p>
-              </div>
-              <span class="honor-result">种子组十强</span>
-            </li>
-            <li>
-              <div>
-                <strong>「清华大学国强研究院杯」第二届建筑机器人技术创新赛</strong>
-                <p><time datetime="2023">2023</time> · 清华学子专场创意组 · SeamLessAI 团队</p>
-              </div>
-              <span class="honor-result">金奖</span>
-            </li>
-            <li>
-              <div>
-                <strong>第八届清华校友三创大赛总决赛</strong>
-                <p><time datetime="2023">2023</time> · AI 大数据赛道种子组 · SeamLessAI 团队</p>
-              </div>
-              <span class="honor-result">十强奖</span>
-            </li>
-            <li>
-              <div>
-                <strong>北京市东城区硅巷杯创业大赛</strong>
-                <p>种子组 · 团队负责人</p>
-              </div>
-              <span class="honor-result">第二名</span>
-            </li>
-          </ul>
-        </div>
-        <div class="honors-group">
-          <h3>荣誉与项目入选</h3>
-          <ul class="honors-list">
-            <li>
-              <div>
-                <strong>北京市优秀研究生</strong>
-                <p>北京市教育委员会 · 个人荣誉</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <strong>爱奇艺 IIG 事业部优秀奖</strong>
-                <p><a href="./p/iqiyi-cloud/">VM 云平台</a> · 获奖团队负责人</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <strong>梦想启航·鲲鹏昇腾种子计划</strong>
-                <p>清华大学 × 华为 · <a href="./p/cooragent/">Cooragent</a> 团队</p>
-              </div>
-              <span class="honor-result">项目入选</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    <section class="section container about" id="about" aria-labelledby="about-title">
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats rv">
+    <div class="stat"><div class="v num">−92.3<small>%</small></div><div class="k">真实 6 轮 Agent 会话计费成本</div><div class="s">Telos · $0.362→$0.028</div></div>
+    <div class="stat"><div class="v num">~300<small>×</small></div><div class="k">330 亿参数视频模型端到端加速</div><div class="s">883.7s→3.0s · 实验</div></div>
+    <div class="stat"><div class="v num">90<small>%</small></div><div class="k">真实工地多房间涂装完成率</div><div class="s">HEAT · 基线 0%</div></div>
+    <div class="stat"><div class="v num">−45<small>%</small></div><div class="k">长程 RAG 美元成本，F1 同时 +6.5</div><div class="s">CostRAG · CIKM 一作</div></div>
+    <div class="stat"><div class="v num">亿级</div><div class="k">日均在线请求的商业化算法服务</div><div class="s">小红书 · 延迟 −40%</div></div>
+    <div class="stat"><div class="v num">10<small>万+</small></div><div class="k">高性能线上虚拟机交付</div><div class="s">爱奇艺云 · 0→1</div></div>
+  </div>
+</div>
+
+<!-- ================= PATH ================= -->
+<section id="path">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="idx mono"><b>01</b> / 技术主线</div>
       <div>
-        <div class="section-heading"><h2 id="about-title">关于我</h2></div>
-        <p>我在清华大学自动化系和 LEAP Lab 开展过智能体、推理系统与机器人研究。此前做过内核网络虚拟化、云平台、在线推理与排序系统，以及异构边云计算。</p>
-        <a href="https://github.com/learningCatHD/learningCatHD#about">公开个人简介</a>
+        <h2>一条从内核到智能体的纵深。</h2>
+        <p>Agent 的难题，落到最后都是系统问题：上下文怎么缓存，算力怎么调度，成本怎么计量，失败怎么兜底。这些问题我在栈的每一层都亲手处理过——这是我做 AI 基础设施的底气。</p>
       </div>
-      <ul class="experience" aria-label="工程经历">
-        <li><strong>H3C</strong><span>内核级网络虚拟化</span></li>
-        <li><strong>爱奇艺</strong><span>云平台基础设施</span></li>
-        <li><strong>小红书</strong><span>在线服务与排序基础设施</span></li>
-        <li><strong>航天九院</strong><span>异构边缘与云计算</span></li>
-      </ul>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <span>王政 <span class="separator">/</span> Zheng Wang</span>
-      <a href="#top">返回顶部</a>
-      <a href="https://github.com/learningCatHD">GitHub</a>
     </div>
-  </footer>
+    <div class="traj">
+      <div class="layers">
+        <div class="layer rv" style="--o:1">
+          <div class="yr">2024 — 今</div>
+          <div>
+            <h3>零隙智能 · 清华 LEAP Lab <span>创始人 / CEO · 科研成果转化负责人</span></h3>
+            <p>产品三轴：多智能体协作框架 × Agent-Native 推理基础设施 × 具身智能。负责战略、技术路线、关键客户与组织搭建，把实验室成果推进到真实订单。</p>
+            <div class="chips"><span>Cooragent</span><span>Telos</span><span>CostRAG</span><span>HEAT</span><span>视频推理加速</span></div>
+          </div>
+          <div class="tagline">Agent · Infra</div>
+        </div>
+        <div class="layer rv" style="--o:.75">
+          <div class="yr">2022 — 2024</div>
+          <div>
+            <h3>航天九院 · 无人体系中心 <span>主任级技术专家</span></h3>
+            <p>0→1 主导无人体系分布式计算平台：云边端一体化异构计算引擎、基于 DDS 的低延迟通信中间件、模型推理与算子自动优化平台。</p>
+          </div>
+          <div class="tagline">Edge · Heterogeneous</div>
+        </div>
+        <div class="layer rv" style="--o:.55">
+          <div class="yr">2021 — 2022</div>
+          <div>
+            <h3>小红书 <span>商业化算法工程团队负责人</span></h3>
+            <p>0→1 组建团队，建立召回 / 粗排 / 精排、特征平台、在线推理与 A/B 实验的完整体系，直接服务数亿级营收场景。</p>
+            <div class="chips"><span>日均亿级请求</span><span>核心模型性能 +100%</span><span>在线延迟 −40%</span><span>训练资源利用率 30%→80%</span></div>
+          </div>
+          <div class="tagline">Serving · Ranking</div>
+        </div>
+        <div class="layer rv" style="--o:.38">
+          <div class="yr">2017 — 2021</div>
+          <div>
+            <h3>爱奇艺 <span>爱奇艺云团队负责人</span></h3>
+            <p>0→1 组建云团队，建设 KVM 虚拟化云、深度学习云与 GPU / CPU 异构混合调度，支撑视频、广告、推荐、搜索等核心业务。</p>
+            <div class="chips"><span>10 万+ 线上虚拟机</span><span>2 项发明专利（唯一发明人）</span><span>单季搜索广告收入 +1.5%</span><span>IIG 事业部优秀奖</span></div>
+          </div>
+          <div class="tagline">Cloud · Virtualization</div>
+        </div>
+        <div class="layer rv" style="--o:.22">
+          <div class="yr">2016 — 2017</div>
+          <div>
+            <h3>新华三 <span>内核驱动工程师</span></h3>
+            <p>负责核心路由器 CR19000 虚拟化平台的内核、驱动与网络协议栈；参与 VXLAN 与虚拟网络功能开发、数据面性能调优与硬件加速适配。</p>
+          </div>
+          <div class="tagline">Kernel · Network</div>
+        </div>
+      </div>
+      <aside class="edu rv">
+        <h4>教育</h4>
+        <div class="e"><b>清华大学 · 自动化系</b><span>双硕士 · 2022–2026<br>师从黄高教授（DenseNet 作者，CVPR 2017 最佳论文）</span></div>
+        <div class="e"><b>中国石油大学（北京）</b><span>信息与通信工程 硕士 · 2013–2016<br>专业排名第一 · 北京市优秀研究生</span></div>
+        <div class="quote">“做 Agent 的人很多；能从 Prompt 一路看到 KV-Cache、显存和网卡队列的人很少。”</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="idx mono"><b>02</b> / 技术能力</div>
+      <div>
+        <h2>四个方向，一套方法：<br>可验证的目标，只继承通过检验的改进。</h2>
+      </div>
+    </div>
+    <div class="caps rv">
+      <div class="cap">
+        <div class="n">01</div>
+        <h3>智能体系统</h3>
+        <p>多智能体的生成、编排与协作；面向长程任务的记忆与检索；把“能跑通”变成“能评估、能回归、能自我演进”。</p>
+        <ul><li>Multi-Agent · A2A</li><li>Agent Memory · RAG</li><li>MCP · Tool Use</li><li>RSI 自演进回路</li></ul>
+        <div class="proof"><b>→</b> Cooragent · CostRAG</div>
+      </div>
+      <div class="cap">
+        <div class="n">02</div>
+        <h3>推理基础设施</h3>
+        <p>从一度电到一个有效 Token 的全栈优化：缓存、并行、量化、算子与调度，并以“美元 / 已解决任务”作为唯一可信的成本口径。</p>
+        <ul><li>KV-Cache · Prefix Reuse</li><li>多卡并行 · 时空调度</li><li>NVFP4 · 稀疏注意力</li><li>昇腾 910B/C · MindIE · CANN</li></ul>
+        <div class="proof"><b>→</b> Telos · 视频推理加速</div>
+      </div>
+      <div class="cap">
+        <div class="n">03</div>
+        <h3>具身智能</h3>
+        <p>把 LLM 的常识推理与符号规划器的形式化严谨结合，在真实工地和医疗场景里打通感知—决策—控制闭环。</p>
+        <ul><li>LLM + PDDL 规划</li><li>分层任务分解</li><li>长期经验积累</li><li>建筑 · 医疗机器人</li></ul>
+        <div class="proof"><b>→</b> HEAT · 心脏超声机器人</div>
+      </div>
+      <div class="cap">
+        <div class="n">04</div>
+        <h3>系统与云</h3>
+        <p>十年底层与平台经验：内核、网络虚拟化、大规模资源池、异构调度和高并发在线服务的稳定性治理。</p>
+        <ul><li>Linux Kernel · VXLAN</li><li>KVM · Kubernetes</li><li>GPU/CPU 异构资源池</li><li>DDS · 云边端协同</li></ul>
+        <div class="proof"><b>→</b> 爱奇艺云 · 小红书 · 航天九院</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="idx mono"><b>03</b> / 代表项目</div>
+      <div>
+        <h2>五个项目，各回答一个问题。</h2>
+        <p>每个数字都标明测量口径：实验数据与线上数据分开列出，成本一律按绝对美元计，不用 Token 比例。</p>
+      </div>
+    </div>
+
+    <!-- Cooragent -->
+    <article class="proj" id="cooragent">
+      <div class="ph rv">
+        <div class="meta"><div class="no">01</div><div class="cat">Agent Framework · 开源</div></div>
+        <div>
+          <h3>Cooragent<small>多智能体协作框架</small></h3>
+          <p class="thesis">如果一句话就能造出一个智能体，<br>下一个问题是：让它们自己组队干活。</p>
+          <span class="role">发起人 · 核心贡献者 · 独立完成 0→1 设计、研发与发布</span>
+        </div>
+      </div>
+      <div class="pb">
+        <div class="side rv">
+          <div class="lbl">资料</div>
+          <a href="https://github.com/LeapLabTHU/cooragent" target="_blank" rel="noopener">GitHub · LeapLabTHU</a>
+          <a href="https://www.53ai.com/news/OpenSourceLLM/2025062865319.html" target="_blank" rel="noopener">AI 前线 / 53AI 专访</a>
+          <div class="stack"><div class="lbl">关键词</div><span>Agent Factory</span><span>Agent Workflow</span><span>A2A</span><span>本地私有化</span></div>
+        </div>
+        <div class="rv">
+          <p class="prob"><b>问题：</b>主流框架要求开发者写代码、调 Prompt、手工串工具链；智能体之间只能线性执行，不会协商；配置和数据都得上云。</p>
+          <ol class="mech">
+            <li><div><b>Agent Factory：一句话生成智能体</b><span>用自然语言描述需求，自动生成可复用、可迭代的专属智能体，无需编写代码——“Prompt-Free”的产品理念。</span></div></li>
+            <li><div><b>Agent Workflow：自动组队</b><span>分析任务后从智能体社区中择优组合，经 A2A 协议传递上下文，让智能体成为协作网络里的一等成员。</span></div></li>
+            <li><div><b>全链路本地部署</b><span>智能体配置、交互记录与生成内容全部留在本地设备或私有服务器，满足企业数据主权要求。</span></div></li>
+            <li><div><b>从开源到商业版</b><span>商业版落地机器人企业、IP 营销等场景；作为自研框架支撑 AgentV 的剧集 Agent 与 6 路并发镜头生成。</span></div></li>
+          </ol>
+        </div>
+        <div class="metrics rv">
+          <div class="t">Outcomes</div>
+          <div class="m"><div class="v num ac">1.7k<small>+ Star</small></div><div class="k">GitHub 开源，机器之心收录为 SOTA 开源框架</div></div>
+          <div class="m"><div class="v num">10<small>+ 家</small></div><div class="k">新浪、腾讯、CSDN、阿里云开发者社区等专题报道</div></div>
+          <div class="m"><div class="v num">千万<small>级</small></div><div class="k">商业版累计订单规模</div></div>
+          <div class="m"><div class="v num">唯一</div><div class="k">清华 × 华为“鲲鹏昇腾种子计划”Agent 类入选项目，获 910B 算力专项支持；昇腾 AI 创新大赛全国铜奖</div></div>
+          <div class="foot">客户与合同信息已脱敏。</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Telos -->
+    <article class="proj" id="telos">
+      <div class="ph rv">
+        <div class="meta"><div class="no">02</div><div class="cat">Agent Runtime · Inference</div></div>
+        <div>
+          <h3>Telos<small>Agent-Native 推理基础设施</small></h3>
+          <p class="thesis">缓存命中不该靠运气，<br>而应是 Prompt 的结构性属性。</p>
+          <span class="role">发起人 · 核心贡献者 · 论文第一作者</span>
+        </div>
+      </div>
+      <div class="pb">
+        <div class="side rv">
+          <div class="lbl">资料</div>
+          <a href="https://github.com/eryflow/telos-sdk" target="_blank" rel="noopener">Telos SDK</a>
+          <div class="stack"><div class="lbl">适配</div><span>Anthropic · OpenAI</span><span>DeepSeek · vLLM · SGLang</span><span>昇腾 MindIE / CANN</span><span>Claude Code · Codex</span></div>
+        </div>
+        <div class="rv">
+          <p class="prob"><b>问题：</b>多智能体系统的 Token 消耗约为单轮对话的 15 倍。Agent 框架每轮重写上下文——插时间戳、压缩历史、调整工具顺序——前缀一变，KV-Cache 全部失效，账单随会话长度线性膨胀。</p>
+          <ol class="mech">
+            <li><div><b>Stable Prefix Protocol：PIN → FOLD → DROP</b><span>把上下文按稳定性分成三色带，单调追加、永不改写已提交字节，使缓存命中率随会话长度单调不降。</span></div></li>
+            <li><div><b>TelosIR：上下文归你所有</b><span>引擎无关、可序列化的可移植上下文表示。同一套工具、系统提示与多轮记忆在多家模型和推理引擎之间零改写迁移——“Agent 只是被雇佣的算力”。</span></div></li>
+            <li><div><b>三层乘子叠加</b><span>Fleet Parallelism × 稳定前缀 × Token-Efficient Tools；一键接入主流 Coding Agent，无需改动 Agent 代码。</span></div></li>
+            <li><div><b>补齐昇腾 Agent 运行时层</b><span>Application → Telos → MindIE → CANN → Ascend，新增 MindIE 适配层，面向 DeepSeek V4 量产推理。</span></div></li>
+          </ol>
+          <div class="fig">
+            <div class="cap-t"><span>Stable Prefix Protocol</span><span>append-only →</span></div>
+            <div class="band"><div class="pin">PIN</div><div class="fold">FOLD</div><div class="drop">DROP</div></div>
+            <div class="band-legend">
+              <div><b>永久钉住</b>工具定义、系统提示、当前问题</div>
+              <div><b>可缓存、可折叠</b>对话历史、工具结果、大文档；命中部分约为输入价的 10%</div>
+              <div><b>即用即弃</b>时间戳、路径，不进前缀</div>
+            </div>
+          </div>
+        </div>
+        <div class="metrics rv">
+          <div class="t">Measured</div>
+          <div class="m"><div class="v num ac">−92.3<small>%</small></div><div class="k">真实 6 轮会话计费成本<br>$0.3623 → $0.0281；千会话 $362 → $26</div></div>
+          <div class="m"><div class="v num">−40.5<small>%</small></div><div class="k">SWE-bench Verified 端到端成本<br>计费输入 Token −52.8%，缓存占比 +11.9pp</div></div>
+          <div class="m"><div class="v num">45.5<small>% vs 42.4%</small></div><div class="k">任务解决率无回退——省钱不以能力为代价</div></div>
+          <div class="foot">SWE-bench：DeepSeek-V4-Flash，每组 99 实例。成本按绝对美元 / 已解决任务计量。</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CostRAG -->
+    <article class="proj" id="costrag">
+      <div class="ph rv">
+        <div class="meta"><div class="no">03</div><div class="cat">Research · CIKM 2026</div></div>
+        <div>
+          <h3>CostRAG<small>成本感知的长程 RAG 推理</small></h3>
+          <p class="thesis">一个阶段只用了 15% 的 Token，<br>却花掉了 90% 的钱。</p>
+          <span class="role">第一作者</span>
+        </div>
+      </div>
+      <div class="pb">
+        <div class="side rv">
+          <div class="lbl">论文</div>
+          <a href="https://github.com/telos-pro/costrag" target="_blank" rel="noopener">研究仓库</a>
+          <span style="color:var(--ink-2);font-size:12.5px;line-height:1.55;margin-top:6px">Free Signals Are Enough — Pareto-Improving Long-Form RAG via Score-Gated Termination and Access-Driven Materialization</span>
+        </div>
+        <div class="rv">
+          <p class="prob"><b>发现：</b>用“Token 数 / Token 比”衡量成本容易被操纵。按各阶段调用模型分层计价后，planner 阶段的美元成本被放大 6.1 倍。我们把成本度量换成“基准上的美元成本”，并在读、写两侧各自消除浪费——三个组件均免训练、可组合。</p>
+          <ol class="mech">
+            <li><div><b>PR-RRF · 峰值比倒数排名融合</b><span>按 BM25 与稠密检索各自 top-K 分数分布的“峰度”自动赋权，无标度地对齐异量纲分数，不需训练评估器。</span></div></li>
+            <li><div><b>SGT · 分数门控终止（读路径）</b><span>复用检索已算出的融合分数，用五条优先级规则确定性地解决大多数控制器轮次；只有真正模糊时才调用昂贵的 planner。</span></div></li>
+            <li><div><b>ADM · 访问驱动物化（写路径）</b><span>以“延迟 + 缓存”替代为每条记忆即时调用 LLM 做链接判断，只在首次被深度访问时付费一次。</span></div></li>
+          </ol>
+        </div>
+        <div class="metrics rv">
+          <div class="t">LoCoMo · 1,986 queries</div>
+          <div class="m"><div class="v num ac">−45<small>%</small></div><div class="k">总美元成本 $2.90 → $1.59</div></div>
+          <div class="m"><div class="v num">+6.5<small>F1</small></div><div class="k">0.252 → 0.317；LLM 评判准确率 +7.2 分</div></div>
+          <div class="m"><div class="v num">−16<small>%</small></div><div class="k">端到端延迟 21.2s → 17.7s</div></div>
+          <div class="m"><div class="v num">67<small>%</small></div><div class="k">仅 SGT 一项即免去 LLM 门控的控制器轮次</div></div>
+          <div class="foot">对照 eager A-MEM，质量与成本同时改善（帕累托改进）。五项定量预测经两位独立评判验证，κ = 0.82。</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Video inference -->
+    <article class="proj" id="video">
+      <div class="ph rv">
+        <div class="meta"><div class="no">04</div><div class="cat">Inference · RSI · Product</div></div>
+        <div>
+          <h3>视频推理加速 × AgentV<small>330 亿参数视频模型 · 消费级显卡</small></h3>
+          <p class="thesis">当生成比播放还快，<br>视频的瓶颈就不再是算力，而是想象力。</p>
+          <span class="role">项目负责人 · 推理引擎 Gapnil / 服务平台 TokenFly / 影视制作平台 AgentV</span>
+        </div>
+      </div>
+      <div class="pb">
+        <div class="side rv">
+          <div class="lbl">资料</div>
+          <a href="https://github.com/gapnil-ai/io" target="_blank" rel="noopener">公开基准与测试说明</a>
+          <a href="https://gapnil-ai.github.io/io/" target="_blank" rel="noopener">项目展示</a>
+          <a href="https://tokenfly.pro/" target="_blank" rel="noopener">TokenFly</a>
+          <div class="stack"><div class="lbl">硬件</div><span>8 × RTX 5090</span><span>无 NVLink · 跨 NUMA</span></div>
+        </div>
+        <div class="rv">
+          <p class="prob"><b>问题：</b>330 亿参数音视频模型，社区方案单卡生成一条 5 秒视频要数分钟；卡间没有 NVLink，常规多卡并行收益有限。慢，意味着“改一句台词”要等一刻钟。</p>
+          <ol class="mech">
+            <li><div><b>RSI 递归自我改进回路</b><span>智能体按运行数据定位瓶颈 → 提出方案 → 在隔离工作区实现 → 回归验证；每轮只继承通过检验的代码与配置，七轮累积而非七次重来。</span></div></li>
+            <li><div><b>四把钥匙逐层拆解</b><span>计算重构（NVFP4 1.37×、稀疏注意力 2.62×、融合 RMSNorm 1.19×、3 步少步适配）；异构协同（文本编码 31.38s→1.08s）；时空调度（7 卡去噪 + 1 卡发布，通信计算重叠）；后处理（分块解码 1.78×、封装 9.46s→2.01s）。</span></div></li>
+            <li><div><b>严格质量门控</b><span>每个候选与官方实现数值对齐（前 4 个 Transformer 块偏差 ≤ 8.8×10⁻⁷，20 项正确性检查），自动语义评测 + 人工终审放在优化回路之外，防止“为分数而优化”。</span></div></li>
+            <li><div><b>长出产品：AgentV</b><span>先用对话搭出可走进去的 3D 空间，再在空间里摆机位、调焦距、定路径；角色与场景资产全剧复用，改一句台词只重做受影响的镜头。</span></div></li>
+          </ol>
+          <div class="fig">
+            <div class="cap-t"><span>七轮自演进 · 单条耗时（对数坐标）</span><span>2026.09 实验</span></div>
+            <div class="bars" data-bars>
+              <div class="bar"><span class="l">标准实现</span><span class="track"><span class="fill" data-w="98.2"></span></span><span class="r num">883.7s</span></div>
+              <div class="bar"><span class="l">算子与精度优化</span><span class="track"><span class="fill" data-w="77.2"></span></span><span class="r num">207.6s</span></div>
+              <div class="bar"><span class="l">4 卡并行</span><span class="track"><span class="fill" data-w="62.9"></span></span><span class="r num">76.9s</span></div>
+              <div class="bar"><span class="l">8 卡并行</span><span class="track"><span class="fill" data-w="55.4"></span></span><span class="r num">45.9s</span></div>
+              <div class="bar hi"><span class="l">少步生成适配</span><span class="track"><span class="fill" data-w="30.1"></span></span><span class="r num">8.0s</span></div>
+              <div class="bar hi"><span class="l">全链路流水线重叠</span><span class="track"><span class="fill" data-w="15.9"></span></span><span class="r num">3.0s</span></div>
+            </div>
+            <p class="note">MiniMax-H3（330 亿参数），1344×768 / 5.17 秒 / 含立体声音轨，从文本输入到 H.264 成片全程计时。阶段对比包含配置变化，属于实验结果；线上数据另列。</p>
+          </div>
+          <div class="fig">
+            <div class="cap-t"><span>被质量门控拒绝的“更快”</span><span>拒绝记录同样保留</span></div>
+            <table class="reject">
+              <tr><td>融合 RMS-AdaLN 算子</td><td>快 7×</td><td><span class="x">拒绝</span> · 音频 cos 0.859</td></tr>
+              <tr><td>torch.compile 编译 VAE</td><td>—</td><td><span class="x">拒绝</span> · 输出帧数错误</td></tr>
+              <tr><td>8 步加速 LoRA</td><td>—</td><td><span class="x">拒绝</span> · patch-FID 31–48</td></tr>
+              <tr><td>常驻显存方案</td><td>—</td><td><span class="x">拒绝</span> · 第二个请求显存溢出</td></tr>
+              <tr><td>LoRA 切片缓存</td><td>1.08–1.38×</td><td>首轮被拦，复测通过</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="metrics rv">
+          <div class="t">Online · 8×RTX 5090</div>
+          <div class="m"><div class="v num ac">6.96<small>s</small></div><div class="k">服务端完整请求，线上中位数（2026.10）</div></div>
+          <div class="m"><div class="v num">4.83<small>s</small></div><div class="k">720p 生成耗时，短于 5.17 秒成片时长（n = 152）</div></div>
+          <div class="m"><div class="v num">~3<small>×</small></div><div class="k">快于同为 3 步的 SGLang 部署</div></div>
+          <div class="m"><div class="v num">47<small>%</small></div><div class="k">单卡同型号下耗时约为社区主流方案的 47%（244s vs 518s）</div></div>
+          <div class="foot">多卡与单卡结果一致：PSNR 27.1 dB / SSIM 0.957。少步与多步模式的语义评测得分统计上不可区分。</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- HEAT -->
+    <article class="proj" id="heat">
+      <div class="ph rv">
+        <div class="meta"><div class="no">05</div><div class="cat">Embodied AI · Robotics</div></div>
+        <div>
+          <h3>HEAT<small>真实环境长程机器人规划</small></h3>
+          <p class="thesis">仿真里多赢十个点不难；<br>难的是在真实工地，从 0% 做到 90%。</p>
+          <span class="role">项目负责人 · 论文第一作者 · 联合建筑机器人企业落地</span>
+        </div>
+      </div>
+      <div class="pb">
+        <div class="side rv">
+          <div class="lbl">论文</div>
+          <span style="color:var(--ink-2);font-size:12.5px;line-height:1.55">Hierarchical Thinking with Long-Term Experience Accumulation and Test-Time Evolvement in Real-World Robotic Environments</span>
+          <div class="stack"><div class="lbl">场景</div><span>国内首款 LLM 驱动的</span><span>智能腻子涂敷机器人</span></div>
+        </div>
+        <div class="rv">
+          <p class="prob"><b>问题：</b>LLM 有常识但会“幻觉”出物理上不可行的计划；PDDL 符号规划器严谨却需要人工写问题文件。跨房间、多步骤的施工任务里，两者单独用都会失败。</p>
+          <ol class="mech">
+            <li><div><b>分层思考</b><span>从整层楼拓扑 → 跨房间导航 → 房间内路径与涂敷动作，由抽象到具体逐层分解，系统地生成连贯的 PDDL 问题文件。</span></div></li>
+            <li><div><b>长期经验积累器</b><span>按任务结构、上下文、通用规则等多维相似度检索历史成功方案与失败模式，注入当前规划——不只靠任务描述的向量相似。</span></div></li>
+            <li><div><b>通用规则自动抽取</b><span>从历史经验中自动学习并形式化物理可行性、环境约束与逻辑一致性规则，替代人工穷举，显著降低规划幻觉。</span></div></li>
+          </ol>
+          <div class="fig">
+            <div class="cap-t"><span>任务成功率</span><span>HEAT vs. 基线</span></div>
+            <div class="duo">
+              <div>
+                <h5>仿真 · VirtualHome（142 任务 / 23 类）</h5>
+                <div class="bars" data-bars>
+                  <div class="bar hi"><span class="l">HEAT</span><span class="track"><span class="fill" data-w="55.4"></span></span><span class="r num">55.4%</span></div>
+                  <div class="bar"><span class="l">Lamma-P</span><span class="track"><span class="fill" data-w="43.9"></span></span><span class="r num">43.9%</span></div>
+                  <div class="bar"><span class="l">LLM+P</span><span class="track"><span class="fill" data-w="20.66"></span></span><span class="r num">20.7%</span></div>
+                </div>
+              </div>
+              <div>
+                <h5>真实工地 · 多房间涂装</h5>
+                <div class="bars" data-bars>
+                  <div class="bar hi"><span class="l">HEAT</span><span class="track"><span class="fill" data-w="90"></span></span><span class="r num">90%</span></div>
+                  <div class="bar"><span class="l">Lamma-P</span><span class="track"><span class="fill" data-w="0.6"></span></span><span class="r num">0%</span></div>
+                  <div class="bar"><span class="l">LLM+P</span><span class="track"><span class="fill" data-w="0.6"></span></span><span class="r num">0%</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="note">基线在真实场景中均因规划碰撞失败。任务越复杂优势越显著：16 步以上场景领先 22 个百分点以上。</p>
+          </div>
+        </div>
+        <div class="metrics rv">
+          <div class="t">Results</div>
+          <div class="m"><div class="v num ac">90<small>%</small></div><div class="k">真实工地多房间涂装任务完成率（基线均为 0%）</div></div>
+          <div class="m"><div class="v num">+34.7<small>pp</small></div><div class="k">VirtualHome 成功率较 LLM+P 提升；较 Lamma-P +11.5pp</div></div>
+          <div class="m"><div class="v num">~18<small>%</small></div><div class="k">平均仅消耗 Lamma-P 约 18% 的 Token</div></div>
+          <div class="m"><div class="v num">55.4→39.7</div><div class="k">消融：去除长期记忆后的成功率，验证经验积累的关键作用</div></div>
+          <div class="foot">相关奖项：「清华大学国强研究院杯」建筑机器人技术创新赛 · 创意组金奖。</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= CASES ================= -->
+<section id="cases">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="idx mono"><b>04</b> / 产业落地</div>
+      <div>
+        <h2>进入真实行业：<br>规则守住下限，智能体抬高上限。</h2>
+        <p>行业场景的共同点是容错极低。我的做法始终一致：只读接入既有系统，关键动作留给授权的人，按同一口径先测基线、再比效果。以下案例均已脱敏。</p>
+      </div>
+    </div>
+    <div class="cases">
+      <div class="case rv">
+        <div class="top"><span class="sec">Logistics · World Model</span><span class="st">方案 · 试点设计</span></div>
+        <h3>跨境物流 AI 世界模型</h3>
+        <p>把散落在邮件、企业系统、外部网站和现场的数据，变成一条可校验、可推进、可追溯的货物状态流，覆盖从国内装柜到海外还柜的美国端履约。</p>
+        <div class="kv"><div><b class="num">8</b><span>履约环节</span></div><div><b class="num">10</b><span>业务门控</span></div><div><b class="num">7</b><span>道规则硬拦截</span></div><div><b class="num">8</b><span>协作智能体</span></div></div>
+        <details><summary>展开技术设计</summary>
+          <ul>
+            <li><b>双主轴数据底座：</b>以“柜次 × 货主批次”为主轴，把提单、分单、预约号、托盘标等各阶段编号统一映射到同一批货物；每条事实带来源与版本。</li>
+            <li><b>十道门控前置合规：</b>七道由规则硬拦截（如三单不符不得截单、风控未解不得出 DO），智能体无权解除硬门控。</li>
+            <li><b>提取 → 关联 → 校验 → 推进：</b>八个智能体按同一循环接力；申报、放行、付款等关键动作由授权人员批准。</li>
+            <li><b>数据飞轮：</b>每次批准与修改沉淀为训练数据，分阶段训练风险预测、到港时序、智能预约与约束优化四类专属模型。</li>
+            <li><b>验收方式：</b>先选一条线路测基线，按同一口径对比录入工时、查货次数与差错拦截，再决定是否进入下一阶段。</li>
+          </ul>
+        </details>
+      </div>
+      <div class="case rv">
+        <div class="top"><span class="sec">Healthcare · Facility Ops</span><span class="st">案例运行中</span></div>
+        <h3>大型医疗设施运维智能体</h3>
+        <p>面向某大型质子治疗中心：六大系统高度耦合，一次附属设施波动就可能中断当日治疗计划。把设备遥测、巡检与工单整理到统一的设备与测点层级。</p>
+        <div class="kv"><div><b class="num">944</b><span>接入测点</span></div><div><b class="num">107</b><span>专家确认的检测器</span></div><div><b class="num">2,500+</b><span>配套设备</span></div></div>
+        <details><summary>展开技术设计</summary>
+          <ul>
+            <li><b>只读接入：</b>不替换院内既有系统，多源测点归并到统一的设备—测点层级。</li>
+            <li><b>事件而非告警：</b>把同一异常的多条信号归并成附带证据的运维事件，交给责任人处置、复检与归档。</li>
+            <li><b>专家在环：</b>检测规则经专家审核后才生效；处置记录沉淀为经验库，供后续同类事件检索。</li>
+            <li><b>严苛约束：</b>UPS 0 毫秒切换、工艺空调 ±0.5℃、冷却水 ±0.5℃ 等指标作为检测器设计的硬边界。</li>
+          </ul>
+        </details>
+      </div>
+      <div class="case rv">
+        <div class="top"><span class="sec">Medical Robotics</span><span class="st">联合研发</span></div>
+        <h3>全自主心脏超声机器人</h3>
+        <p>与医疗机器人企业联合研发，把超声感知、扫查决策与机械臂控制接成闭环；我主导了项目的首轮融资与工程团队组织。</p>
+        <div class="kv"><div><b class="serif" style="font-size:20px">Nature BME</b><span>Research Highlight</span></div></div>
+        <details><summary>展开</summary>
+          <ul>
+            <li><b>感知—决策—控制全链路：</b>从超声图像理解到扫查路径决策，再到机器人运动控制。</li>
+            <li><b>学术认可：</b>项目入选 <i>Nature Biomedical Engineering</i> Research Highlight，由主编撰文推荐。</li>
+          </ul>
+        </details>
+      </div>
+      <div class="case rv">
+        <div class="top"><span class="sec">Token Factory · 国产算力</span><span class="st">已上线</span></div>
+        <h3>Token 工厂与国产算力运营</h3>
+        <p>把推理优化方法落到可计量、可销售的产能上：语言模型 Token 与视频生成秒数，同一套接口交付。合作方出平台与算力，我们提供全部推理技术。</p>
+        <div class="kv"><div><b class="num">105P</b><span>联合运营昇腾 910C 算力</span></div><div><b class="num">152</b><span>可调用国产模型</span></div><div><b class="num">2.6–5<small style="font-size:.55em">折</small></b><span>热门模型对比官方价</span></div></div>
+        <details><summary>展开技术设计</summary>
+          <ul>
+            <li><b>EryFlow 七层优化底座：</b>IDC 环境感知 → 算力调度 → 推理性能 → 显存 → KV-Cache → 智能体行为规范 → 自演进大脑，从一度电到一个有效 Token 逐层压缩损耗。</li>
+            <li><b>低价来自持续生效的技术：</b>量化、蒸馏与计算重构；算子级优化每项与官方实现数值对齐；画质不达标不上线。</li>
+            <li><b>开源回馈：</b>Telos 昇腾适配与视频推理优化配方整理中，拟提交至 CANN 官方推理配方仓库。</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAPERS ================= -->
+<section id="papers">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="idx mono"><b>05</b> / 论文与专利</div>
+      <div><h2>研究和工程，用同一套标准衡量。</h2></div>
+    </div>
+    <div class="pubs">
+      <div class="plist rv">
+        <h4>学术论文 · 第一作者</h4>
+        <div class="pi"><div class="tt">CostRAG: Free Signals Are Enough — Pareto-Improving Long-Form RAG via Score-Gated Termination and Access-Driven Materialization</div><div class="vn">CIKM 2026</div></div>
+        <div class="pi"><div class="tt">HEAT: Hierarchical Thinking with Long-Term Experience Accumulation and Test-Time Evolvement in Real-World Robotic Environments</div><div class="vn">Robotics</div></div>
+        <div class="pi"><div class="tt">Telos: A Cost-Aware Inference Infrastructure for AI Agent</div><div class="vn">Agent Infra</div></div>
+        <div class="pi"><div class="tt">Cooragent: An AI Agent Collaboration Community</div><div class="vn">Multi-Agent</div></div>
+        <div class="pi"><a class="tt" href="https://doi.org/10.1109/IMCCC.2015.301" target="_blank" rel="noopener">A Frequency Domain Scheme for High Speed Telemetry Downhole Wireline Communication<i>频域均衡处理长井下缆线信道失真 · EI 检索</i></a><div class="vn">IMCCC 2015</div></div>
+        <h4 style="margin-top:12px">合著</h4>
+        <div class="pi"><a class="tt" href="https://academic.oup.com/jge/article/12/3/340/5110774" target="_blank" rel="noopener">Vertical Magnetic Field and Its Analytic Signal Applicability in Oil Field Underground Pipeline Detection<i>SCI 检索</i></a><div class="vn">J. Geophys. Eng. 2015</div></div>
+      </div>
+      <div class="rv">
+        <div class="plist">
+          <h4>发明专利 · 唯一发明人</h4>
+          <div class="pi"><a class="tt" href="https://patents.google.com/patent/CN112667398A/zh" target="_blank" rel="noopener">资源调度方法、装置、电子设备及存储介质<i>爱奇艺云平台期间</i></a><div class="vn">CN112667398A</div></div>
+          <div class="pi"><a class="tt" href="https://patents.google.com/patent/CN111309539A/zh" target="_blank" rel="noopener">一种异常监测方法、装置和电子设备<i>爱奇艺云平台期间</i></a><div class="vn">CN111309539A</div></div>
+        </div>
+        <div class="plist" style="margin-top:40px">
+          <h4>团队研究基础 · LEAP Lab 智能体方向</h4>
+          <div class="pi"><div class="tt">Beyond the 80/20 Rule：高熵少数 Token 驱动 RLVR 推理<i>Qwen3-32B 在 AIME'24 / '25 上 +7.71 / +11.04</i></div><div class="vn">NeurIPS 2025</div></div>
+          <div class="pi"><div class="tt">Absolute Zero：零人工数据的自博弈强化推理</div><div class="vn">NeurIPS 2025</div></div>
+          <div class="pi"><div class="tt">ReCon：递归沉思的反欺骗 LLM Agent</div><div class="vn">NeurIPS 2025</div></div>
+          <div class="pi"><div class="tt">PsychoGAT · OAP · FamO2O</div><div class="vn">ACL / ICML / NeurIPS</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HONORS ================= -->
+<section id="honors">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="idx mono"><b>06</b> / 荣誉奖项</div>
+      <div><h2>荣誉。</h2><p>以下名次均以证书与奖牌原文为准，点击可查看原件。</p></div>
+    </div>
+    <div class="honors">
+      <button class="aw rv" data-src="assets/awards/ascend.jpg" data-cap="昇腾 AI 创新大赛 2025 全国总决赛 · 初创赛道铜奖">
+        <div class="ph-img"><img src="assets/awards/ascend.jpg" alt="昇腾 AI 创新大赛铜奖证书" loading="lazy"></div>
+        <div class="lv">铜奖</div><div class="nm">昇腾 AI 创新大赛全国总决赛</div><div class="yr">2025 · 初创赛道 · Cooragent</div>
+      </button>
+      <button class="aw rv" data-src="assets/awards/guoqiang.jpg" data-cap="「清华大学国强研究院杯」第二届建筑机器人技术创新赛 · 创意组金奖">
+        <div class="ph-img"><img src="assets/awards/guoqiang.jpg" alt="国强研究院杯金奖奖牌" loading="lazy"></div>
+        <div class="lv">金奖</div><div class="nm">「清华大学国强研究院杯」建筑机器人技术创新赛</div><div class="yr">2023 · 创意组 · SeamLessAI</div>
+      </button>
+      <button class="aw rv" data-src="assets/awards/sanchuang.jpg" data-cap="第八届清华校友三创大赛总决赛 · AI 大数据赛道种子组十强奖">
+        <div class="ph-img"><img src="assets/awards/sanchuang.jpg" alt="清华校友三创大赛十强奖证书" loading="lazy"></div>
+        <div class="lv">十强奖</div><div class="nm">第八届清华校友三创大赛总决赛</div><div class="yr">2023 · AI 大数据赛道种子组</div>
+      </button>
+      <button class="aw rv" data-src="assets/awards/changping.jpg" data-cap="昌平区数字经济科创大赛 2025 · 种子组十强">
+        <div class="ph-img"><img src="assets/awards/changping.jpg" alt="昌平区数字经济科创大赛奖杯" loading="lazy"></div>
+        <div class="lv">十强</div><div class="nm">昌平区数字经济科创大赛</div><div class="yr">2025 · 种子组 · Cooragent</div>
+      </button>
+    </div>
+    <div class="hlist rv">
+      <div class="hl"><div>清华大学 × 华为“梦想启航·鲲鹏昇腾种子计划”<span>Cooragent · 唯一 Agent 类入选 · 团队负责人</span></div><b>入选</b></div>
+      <div class="hl"><div>北京市东城区硅巷杯创业大赛<span>种子组 · 团队负责人</span></div><b>第二名</b></div>
+      <div class="hl"><div>杭州未来科技城未来产业项目<span>CAX Agent · 总投资 1,000 万元</span></div><b>立项</b></div>
+      <div class="hl"><div>清华大学 Agent 推理优化项目<span>清华大学正式委托研发</span></div><b>委托</b></div>
+      <div class="hl"><div>北京市优秀研究生<span>北京市教育委员会</span></div><b>个人</b></div>
+      <div class="hl"><div>爱奇艺 IIG 事业部优秀奖<span>VM 云平台 · 获奖团队负责人</span></div><b>团队</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRESS ================= -->
+<section id="press">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="idx mono"><b>07</b> / 媒体</div>
+      <div><h2>被报道。</h2></div>
+    </div>
+    <div class="press rv">
+      <div class="pr"><div class="o">AI 前线 · 53AI</div><p>清华系 Agent 框架开源后迅速斩获上千 Star，还要“消灭” Prompt？</p><a href="https://www.53ai.com/news/OpenSourceLLM/2025062865319.html" target="_blank" rel="noopener">阅读专访 →</a></div>
+      <div class="pr"><div class="o">新浪科技</div><p>清华 LeapLab 开源 Cooragent：一句话构建本地智能体服务群 · 头条专题</p></div>
+      <div class="pr"><div class="o">机器之心</div><p>Cooragent 收录为 SOTA 开源框架；腾讯新闻、CSDN、阿里云开发者社区等精选推荐</p></div>
+      <div class="pr"><div class="o"><i>Nature BME</i></div><p>全自主心脏超声机器人入选 Research Highlight（联合产业项目）</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>如果你在做 Agent、推理基础设施，或想把 AI 带进<em>真实行业</em>——我们聊聊。</h2>
+    <div class="links">
+      <a class="btn" href="https://github.com/learningCatHD" target="_blank" rel="noopener">GitHub · learningCatHD</a>
+      <a class="btn" href="https://github.com/LeapLabTHU/cooragent" target="_blank" rel="noopener">Cooragent</a>
+      <a class="btn" href="https://www.leaplab.ai/" target="_blank" rel="noopener">LEAP Lab</a>
+    </div>
+    <div class="fine"><span>© 2026 王政 · Zheng Wang</span><span>数据均注明口径；客户与合作方信息已脱敏 · 更新于 2026 年 11 月</span></div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb"><img alt=""><p></p></dialog>
+
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
+  document.getElementById('theme').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var nx=cur==='dark'?'light':'dark';root.setAttribute('data-theme',nx);
+    try{localStorage.setItem('theme',nx);}catch(e){}
+  });
+  // reveal + bars
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;e.target.classList.add('in');
+    e.target.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%';});
+    io.unobserve(e.target);});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv,[data-bars]').forEach(function(el){io.observe(el);});
+  // nav highlight
+  var links=[].slice.call(document.querySelectorAll('.nav ul a'));
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}
+  });},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)so.observe(s);});
+  // lightbox
+  var lb=document.getElementById('lb');
+  document.querySelectorAll('.aw').forEach(function(b){b.addEventListener('click',function(){
+    lb.querySelector('img').src=b.dataset.src;lb.querySelector('img').alt=b.dataset.cap;lb.querySelector('p').textContent=b.dataset.cap;
+    if(lb.showModal)lb.showModal();});});
+  lb.addEventListener('click',function(){lb.close();});
+})();
+</script>
 </body>
 </html>

@@ -1,18 +1,23 @@
-# 王政 · 项目作品集
+# learningCatHD.github.io
 
-这是为 `learningcathd.github.io` 准备的静态个人作品集。
+王政个人主页。纯静态单页，无构建步骤。
 
-## 更新项目
-
-在 `projects.json` 中维护项目亮点、个人角色、领域、技术关键词和公开来源。每个条目的 `id` 是公开网址的一部分。新增或修改项目后运行：
-
-```sh
-python3 build.py
-python3 -m http.server 8080 --directory docs
+```
+docs/index.html       页面（样式与脚本内联）；GitHub Pages 从 main 的 /docs 发布
+docs/assets/awards/   证书照片（已压缩）
+docs/p/               旧版详情页链接的跳转页
 ```
 
-在浏览器打开 `http://localhost:8080`。生成的 `docs/index.html` 可以直接浏览。JavaScript 为索引提供搜索、筛选和详情定位。
+## 本地预览
 
-## GitHub Pages
+    python3 -m http.server 8765 --directory docs
 
-发布来源为 `main` 分支的 `/docs` 目录。提交 `projects.json` 与重新生成的 `docs/index.html`，一起推送到发布分支。
+## 发布
+
+推送到 main 分支即可，Pages 发布源为 main /docs。
+
+## 维护约定
+
+- 数字一律注明测量口径；实验数据与线上数据分开写。
+- 客户、合作方名称和合同金额不上站，用行业 + 规模描述。
+- 奖项名次以证书 / 奖牌原文为准。
